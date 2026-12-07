@@ -11,6 +11,7 @@ import Services_Sec from "./Components/Sections/Services/services";
 import AdminConsultationDetailsPage from "./Pages/AdminConsultationDetailsPage";
 import AdminConsultationsPage from "./Pages/AdminConsultationsPage";
 import AdminLoginPage from "./Pages/AdminLoginPage";
+import BrandPreviewPage from "./Pages/BrandPreviewPage";
 import "./App.css";
 
 function HomePage() {
@@ -56,6 +57,8 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
+        {/* TEMPORARY: brand direction preview */}
+        <Route path="/preview" element={<BrandPreviewPage />} />
         <Route
           path="/admin/consultations"
           element={

@@ -1,3 +1,64 @@
+@import "./tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-uc-background font-body text-body-md text-uc-text-primary antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    @apply bg-uc-accent/25 text-uc-text-primary;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-uc-accent;
+  }
+
+  /* Cross-fade colours while the theme switches (class set by ThemeProvider). */
+  .theme-transitioning,
+  .theme-transitioning *,
+  .theme-transitioning *::before,
+  .theme-transitioning *::after {
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease,
+      color 250ms ease,
+      fill 250ms ease !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer utilities {
+  /* Tabular figures: always on naira amounts, dates and counts so columns line up. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Faint ruled lines, like ledger paper. Use sparingly: hero card, empty states. */
+  .ledger-ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(2rem - 1px),
+      rgb(var(--color-uc-border-base) / 0.7) calc(2rem - 1px),
+      rgb(var(--color-uc-border-base) / 0.7) 2rem
+    );
+  }
+}
