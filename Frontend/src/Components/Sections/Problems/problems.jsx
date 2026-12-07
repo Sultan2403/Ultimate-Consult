@@ -1,5 +1,5 @@
 import { FileWarning, ReceiptText, UsersRound, WalletMinimal } from "lucide-react";
-import Reveal from "../../UI/Reveal";
+import Reveal, { Stagger, StaggerItem } from "../../UI/Reveal";
 import SectionHeading from "../../UI/SectionHeading";
 import { PROBLEMS } from "../../../Content/site";
 
@@ -12,9 +12,9 @@ export default function Problems_Sec() {
       <div className="mx-auto max-w-content">
         <SectionHeading id="problems-title" eyebrow="Sound familiar?" title="Most growing businesses hit the same walls." />
 
-        {/* Revealed as one block: the 1px gaps show the grid's background as divider lines,
-            so fading cards individually would flash that background. */}
-        <Reveal
+        {/* The 1px gaps show the grid's background as divider lines, so each cell stays solid and only its
+            contents fade in (fading the cells themselves would flash that background). */}
+        <Stagger
           as="ol"
           className="mt-12 grid gap-px overflow-hidden rounded-card border border-uc-border-base bg-uc-border-base sm:grid-cols-2"
         >
@@ -33,11 +33,11 @@ export default function Problems_Sec() {
               </li>
             );
           })}
-        </Reveal>
+        </Stagger>
 
-        <p className="mt-8 max-w-prose text-body-lg text-uc-text-primary">
+        <Reveal as="p" className="mt-8 max-w-prose text-body-lg text-uc-text-primary">
           These are exactly the problems we fix, often starting from nothing more than a box of receipts.
-        </p>
+        </Reveal>
       </div>
     </section>
   );

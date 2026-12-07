@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronRight, Inbox, Search } from "lucide-react";
+import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import AdminShell from "../Components/Admin/AdminShell";
 import Alert from "../Components/UI/Alert";
@@ -106,16 +107,32 @@ export default function AdminConsultationsPage() {
           <table className="w-full text-left">
             <thead className="hidden border-b border-uc-border-base bg-uc-surface-layer-2/60 md:table-header-group">
               <tr className="text-label-caps uppercase text-uc-text-muted">
-                <th scope="col" className="px-5 py-3 font-semibold">Client</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Message</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Received</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Status</th>
-                <th scope="col" className="w-10 px-5 py-3"><span className="sr-only">Open</span></th>
+                <th scope="col" className="px-5 py-3 font-semibold">
+                  Client
+                </th>
+                <th scope="col" className="px-5 py-3 font-semibold">
+                  Message
+                </th>
+                <th scope="col" className="px-5 py-3 font-semibold">
+                  Received
+                </th>
+                <th scope="col" className="px-5 py-3 font-semibold">
+                  Status
+                </th>
+                <th scope="col" className="w-10 px-5 py-3">
+                  <span className="sr-only">Open</span>
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-uc-border-base">
-              {filtered.map((c) => (
-                <tr key={c.id} className="group relative block transition-colors hover:bg-uc-surface-layer-2 md:table-row">
+              {filtered.map((c, index) => (
+                <motion.tr
+                  key={c.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: Math.min(index, 12) * 0.035, duration: 0.3 }}
+                  className="group relative block transition-colors hover:bg-uc-surface-layer-2 md:table-row"
+                >
                   <td className="block px-5 pt-4 md:table-cell md:py-4 md:align-top">
                     {/* The name link covers the whole row (after:inset-0), so any click opens the record. */}
                     <Link
@@ -139,7 +156,7 @@ export default function AdminConsultationsPage() {
                   <td className="hidden px-5 py-4 text-uc-text-muted md:table-cell md:align-top">
                     <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>

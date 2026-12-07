@@ -1,4 +1,5 @@
 import { LogOut } from "lucide-react";
+import { motion } from "motion/react";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "../UI/Button";
 import Logo from "../UI/Logo";
@@ -33,7 +34,14 @@ export default function AdminShell({ children }) {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-content px-5 py-8 sm:px-8 lg:py-10">{children}</main>
+      <motion.main
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-content px-5 py-8 sm:px-8 lg:py-10"
+      >
+        {children}
+      </motion.main>
     </div>
   );
 }

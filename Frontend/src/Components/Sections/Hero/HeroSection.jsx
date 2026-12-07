@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarCheck } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import Button from "../../UI/Button";
 import MeridianArcs from "../../Visuals/MeridianArcs";
 import LedgerCard from "./LedgerCard";
@@ -11,15 +11,18 @@ const CREDENTIALS = [`${FOUNDER.name}, ${FOUNDER.credential}`, "15+ years in fin
 const CASH_POINTS = "0,30 14,27 28,28 42,22 56,23 70,17 84,15 98,9 112,6";
 
 export default function HeroSec() {
-  const reduce = useReducedMotion();
-  const enter = (delay, y = 14) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
-        };
+  // Entrance on load. MotionConfig (App.jsx) reduces this to a plain fade for reduced-motion users.
+  const enter = (delay, y = 14) => ({
+    initial: { opacity: 0, y },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+  });
+
+  // Slow, small bob for the floating chips, offset so they don't move in sync.
+  const float = (delay) => ({
+    animate: { y: [0, -6, 0] },
+    transition: { duration: 6, delay, repeat: Infinity, ease: "easeInOut" },
+  });
 
   return (
     <section
@@ -78,42 +81,64 @@ export default function HeroSec() {
             <LedgerCard />
           </motion.div>
 
-          {/* Floating chips: decorative, illustrative. Hidden on small screens to keep the card readable. */}
-          <motion.div
-            {...enter(0.45, 10)}
-            aria-hidden="true"
-            className="absolute -left-8 bottom-full -mb-3 hidden items-center gap-3 rounded-card border border-uc-border-base bg-uc-surface-layer-1 py-2.5 pl-2.5 pr-4 shadow-raised sm:flex"
-          >
-            <span className="grid h-9 w-9 place-items-center rounded-ui bg-uc-accent/15 text-uc-accent-text">
-              <CalendarCheck className="h-[1.125rem] w-[1.125rem]" />
-            </span>
-            <span>
-              <span className="block text-body-sm font-semibold text-uc-text-primary">PAYE remittance</span>
-              <span className="block font-mono text-figure-sm text-uc-text-muted tnum">Scheduled · 10 Dec</span>
-            </span>
+          {/* Floating chips: decorative, illustrative. Hidden on small screens to keep the card readable.
+              The outer element handles the entrance, the inner one the slow float. */}
+          <motion.div {...enter(0.45, 10)} aria-hidden="true" className="absolute -left-8 bottom-full -mb-3 hidden sm:block">
+            <motion.div
+              {...float(0)}
+              className="flex items-center gap-3 rounded-card border border-uc-border-base bg-uc-surface-layer-1 py-2.5 pl-2.5 pr-4 shadow-raised"
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-ui bg-uc-accent/15 text-uc-accent-text">
+                <CalendarCheck className="h-[1.125rem] w-[1.125rem]" />
+              </span>
+              <span>
+                <span className="block text-body-sm font-semibold text-uc-text-primary">PAYE remittance</span>
+                <span className="block font-mono text-figure-sm text-uc-text-muted tnum">Scheduled · 10 Dec</span>
+              </span>
+            </motion.div>
           </motion.div>
 
-          <motion.div
-            {...enter(0.55, 10)}
-            aria-hidden="true"
-            className="absolute -bottom-16 -right-6 hidden w-52 rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-3.5 shadow-raised sm:block"
-          >
-            <div className="flex items-baseline justify-between">
-              <span className="text-label-caps uppercase text-uc-text-muted">Cash position</span>
-              <span className="font-mono text-figure-sm text-uc-success tnum">▲ 12%</span>
-            </div>
-            <svg viewBox="0 0 112 34" className="mt-2 h-9 w-full overflow-visible">
-              <polyline points={`${CASH_POINTS} 112,34 0,34`} className="fill-uc-primary/10" stroke="none" />
-              <polyline
-                points={CASH_POINTS}
-                fill="none"
-                className="stroke-uc-primary"
-                strokeWidth="2"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-              <circle cx="112" cy="6" r="3" className="fill-uc-accent" />
-            </svg>
+          <motion.div {...enter(0.55, 10)} aria-hidden="true" className="absolute -bottom-16 -right-6 hidden w-52 sm:block">
+            <motion.div
+              {...float(1.5)}
+              className="rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-3.5 shadow-raised"
+            >
+              <div className="flex items-baseline justify-between">
+                <span className="text-label-caps uppercase text-uc-text-muted">Cash position</span>
+                <span className="font-mono text-figure-sm text-uc-success tnum">▲ 12%</span>
+              </div>
+              <svg viewBox="0 0 112 34" className="mt-2 h-9 w-full overflow-visible">
+                <motion.polyline
+                  points={`${CASH_POINTS} 112,34 0,34`}
+                  className="fill-uc-primary/10"
+                  stroke="none"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1.4, duration: 0.6 }}
+                />
+                {/* The line draws itself once the chip has arrived. */}
+                <motion.polyline
+                  points={CASH_POINTS}
+                  fill="none"
+                  className="stroke-uc-primary"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ delay: 0.8, duration: 1, ease: "easeInOut" }}
+                />
+                <motion.circle
+                  cx="112"
+                  cy="6"
+                  r="3"
+                  className="fill-uc-accent"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 1.8, duration: 0.3 }}
+                />
+              </svg>
+            </motion.div>
           </motion.div>
         </div>
       </div>

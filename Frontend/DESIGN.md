@@ -140,7 +140,7 @@ Rules for illustrations:
 | `StatusPill` | Keys match the backend `consultationStatus` enum: Pending, Completed, Cancelled. |
 | `Spinner` | Inline loading state with a visible label. |
 | `ThemeToggle` | Cycles system, light, dark; the icon shows the current setting. |
-| `Reveal` | One-time fade-and-lift on scroll via `motion`; skipped under reduced motion. Reveal a whole grid (not its cells) when its gaps are drawn by a background colour. |
+| `Reveal`, `Stagger`, `StaggerItem` | `Reveal.jsx`. One-time fade-up on scroll (`Reveal`), or a group whose children fade up in sequence (`Stagger` + `StaggerItem`). If a grid's gaps are drawn by a background colour, keep the cells solid and stagger their contents. |
 | `SectionHeading` | Eyebrow + `h2` + intro. Pass `id` and point the section's `aria-labelledby` at it. |
 | `Logo` | Tile + wordmark. `inverse` on navy bands. |
 | `ErrorBoundary` | As in Chess-Vault (Try again / Reload), plus: wraps each route too (`App.jsx`, cleared on navigation) and detects stale-chunk errors after a deploy. |
@@ -150,7 +150,20 @@ Admin pages share `Components/Admin/AdminShell.jsx`.
 
 ---
 
-## 7. Content & configuration
+## 7. Motion
+
+Built with `motion/react`. Motion should feel like the page settling into place, never performing.
+
+- **Reduced motion is global:** `<MotionConfig reducedMotion="user">` in `App.jsx`. Users who ask for less motion still get opacity fades, but no movement or scaling. Don't add per-component `useReducedMotion` checks unless an effect isn't a transform (the scenario chart's clip-path wipe is the one case).
+- **Entrances:** fade + 8–16px rise, 0.4–0.6s, ease `[0.22, 1, 0.36, 1]`, once per element (`viewport={{ once: true }}`). Stagger siblings by 0.06–0.1s.
+- **On scroll:** section headings (eyebrow, title, intro in sequence), problem and service grids, about stats and values, the contact block.
+- **On load:** header slides down; hero copy staggers in; report rows settle and the total lands last; the chips arrive, then float slowly (6s, ±6px); the sparkline draws itself.
+- **Data comes alive once:** budget bars grow from the axis, reconciliation ticks pop in row by row, the scenario chart wipes in left to right.
+- **Interaction:** service cards lift 4px on hover (spring); buttons press to 98%; the theme icon rotates on swap (as in Chess-Vault); the mobile menu expands in height; form alerts fade in.
+- **Admin:** pages fade up; table rows stagger quickly (capped at 12 steps so long lists don't drag).
+- **Never:** looping attention-seekers on content, parallax, bounce on text, or motion that delays reading by more than about a second.
+
+## 8. Content & configuration
 
 - All public copy and contact details are in [`src/Content/site.js`](src/Content/site.js). The founder card shows initials until `FOUNDER.photo` is set.
 - Environment variables follow Chess-Vault's pattern: a **zod** schema ([`src/config/envSchema.js`](src/config/envSchema.js)) parsed at startup by [`src/config/env.js`](src/config/env.js), which exports `envResult` and a default `env`. Read values as `env.VITE_API_URL`, never `import.meta.env` directly. Unlike Chess-Vault, `vite.config.js` also runs the same schema, so `vite build` fails on bad config. `.env.example` lists every variable.
@@ -159,10 +172,10 @@ Voice: plain, specific and confident. Talk about the owner's problem and what th
 
 ---
 
-## 8. Accessibility checklist
+## 9. Accessibility checklist
 
 - Text meets WCAG AA (4.5:1) on every surface it sits on; form borders and the focus ring meet 3:1. Re-check if you change a value.
 - Every section has `aria-labelledby` pointing at its heading; the home page has a skip link to `#main`.
 - Keyboard: global `:focus-visible` teal outline; the mobile menu closes on Escape.
-- Motion respects `prefers-reduced-motion` (Reveal, hero entrance, smooth scroll, spinner).
+- Motion respects `prefers-reduced-motion` globally via `MotionConfig` (fades only), plus CSS smooth scroll and the spinner.
 - External links say they open in a new tab (visually hidden text). Illustrations are `aria-hidden`.

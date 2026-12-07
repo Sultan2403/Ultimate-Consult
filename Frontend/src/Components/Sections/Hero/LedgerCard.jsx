@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { motion } from "motion/react";
 
 // Illustrative figures only: they show the kind of report a client receives, not a real client's numbers.
 const LINES = [
@@ -23,9 +24,12 @@ export default function LedgerCard() {
       </div>
 
       <dl className="ledger-ruled px-5 py-2 sm:px-6">
-        {LINES.map((line) => (
-          <div
+        {LINES.map((line, index) => (
+          <motion.div
             key={line.label}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.45 + index * 0.1, duration: 0.4 }}
             className={
               line.rule
                 ? "flex h-8 items-center justify-between border-t border-uc-text-primary/60"
@@ -44,13 +48,18 @@ export default function LedgerCard() {
             >
               ₦{line.amount}
             </dd>
-          </div>
+          </motion.div>
         ))}
         {/* The total: the one number the accent is for. Double rule, as in a set of accounts. */}
-        <div className="mt-1 flex items-center justify-between border-y-[3px] border-double border-uc-accent py-2">
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.95, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-1 flex items-center justify-between border-y-[3px] border-double border-uc-accent py-2"
+        >
           <dt className="text-body-sm font-semibold text-uc-text-primary">Operating profit</dt>
           <dd className="font-mono text-figure-lg text-uc-text-primary tnum">₦1,705,450.00</dd>
-        </div>
+        </motion.div>
       </dl>
 
       <ul className="grid gap-2 border-t border-uc-border-base bg-uc-surface-layer-2/60 px-5 py-4 sm:grid-cols-3 sm:px-6">

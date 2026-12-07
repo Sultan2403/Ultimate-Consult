@@ -39,7 +39,8 @@ export default function Button({
 }) {
   const classes = cn(
     "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-ui font-semibold",
-    "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50",
+    "transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98] motion-reduce:active:scale-100",
+    "disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
     fullWidth && "w-full",

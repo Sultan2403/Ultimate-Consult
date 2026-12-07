@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Button from "../UI/Button";
 import Logo from "../UI/Logo";
 import ThemeToggle from "../UI/ThemeToggle";
@@ -46,12 +47,13 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header
+    <motion.header
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
-        scrolled || open
-          ? "border-uc-border-base bg-uc-background/90 backdrop-blur-md"
-          : "border-transparent bg-transparent",
+        scrolled || open ? "border-uc-border-base bg-uc-background/90 backdrop-blur-md" : "border-transparent bg-transparent",
       )}
     >
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-content items-center justify-between gap-6 px-5 sm:px-8">
@@ -97,26 +99,37 @@ export default function Header() {
         </div>
       </nav>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-uc-border-base bg-uc-background md:hidden">
-        <ul className="mx-auto flex max-w-content flex-col px-5 py-3 sm:px-8">
-          {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                onClick={() => setOpen(false)}
-                className="block border-b border-uc-border-base py-3.5 text-body-lg font-medium text-uc-text-primary"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-          <li className="py-4">
-            <Button href="#contact" fullWidth onClick={() => setOpen(false)}>
-              Book a consultation
-            </Button>
-          </li>
-        </ul>
-      </div>
-    </header>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-uc-border-base bg-uc-background md:hidden"
+          >
+            <ul className="mx-auto flex max-w-content flex-col px-5 py-3 sm:px-8">
+              {NAV_LINKS.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-uc-border-base py-3.5 text-body-lg font-medium text-uc-text-primary"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li className="py-4">
+                <Button href="#contact" fullWidth onClick={() => setOpen(false)}>
+                  Book a consultation
+                </Button>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

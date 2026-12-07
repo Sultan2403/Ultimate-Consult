@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import Reveal from "../../UI/Reveal";
+import Reveal, { Stagger, StaggerItem } from "../../UI/Reveal";
+import { motion } from "motion/react";
 import MeridianArcs from "../../Visuals/MeridianArcs";
 import SectionHeading from "../../UI/SectionHeading";
 import { FOUNDER, MISSION, VALUES } from "../../../Content/site";
@@ -40,14 +41,20 @@ export default function About_Sec() {
           <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
             <div className="relative">
               <Portrait />
-              <div className="absolute -right-3 bottom-6 flex items-center gap-3 rounded-card border border-uc-border-base bg-uc-surface-layer-1 px-4 py-3 shadow-raised">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 8 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4, type: "spring", stiffness: 260, damping: 20 }}
+                className="absolute -right-3 bottom-6 flex items-center gap-3 rounded-card border border-uc-border-base bg-uc-surface-layer-1 px-4 py-3 shadow-raised"
+              >
                 <span className="font-display text-headline-lg text-uc-primary">{FOUNDER.credential}</span>
                 <span className="text-body-sm leading-tight text-uc-text-secondary">
                   Fellow Chartered
                   <br />
                   Accountant
                 </span>
-              </div>
+              </motion.div>
             </div>
             <div className="mt-4 flex items-start justify-between gap-4">
               <div>
@@ -72,39 +79,41 @@ export default function About_Sec() {
           <div>
             <SectionHeading id="about-title" eyebrow="About" title="Experienced, accountable and hands-on." />
 
-            <div className="mt-6 max-w-prose space-y-4 text-body-lg text-uc-text-secondary">
+            <Reveal className="mt-6 max-w-prose space-y-4 text-body-lg text-uc-text-secondary">
               {FOUNDER.bio.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </div>
+            </Reveal>
 
-            <dl className="mt-8 grid grid-cols-2 border-y border-uc-border-base">
+            <Stagger as="dl" className="mt-8 grid grid-cols-2 border-y border-uc-border-base">
               {FOUNDER.stats.map((stat, index) => (
-                <div
+                <StaggerItem
                   key={stat.label}
                   className={cn("flex flex-col-reverse gap-1 py-5", index ? "border-l border-uc-border-base pl-6" : "pr-6")}
                 >
                   <dt className="text-body-sm text-uc-text-secondary">{stat.label}</dt>
                   <dd className="font-display text-display-md text-uc-text-primary tnum">{stat.figure}</dd>
-                </div>
+                </StaggerItem>
               ))}
-            </dl>
+            </Stagger>
 
-            <blockquote className="mt-8 border-l-2 border-uc-accent pl-5">
+            <Reveal as="blockquote" className="mt-8 border-l-2 border-uc-accent pl-5">
               <p className="text-label-caps uppercase text-uc-text-muted">Our mission</p>
               <p className="mt-2 font-display text-headline-lg font-medium text-uc-text-primary">{MISSION}</p>
-            </blockquote>
+            </Reveal>
 
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Our values">
+            <Stagger as="ul" stagger={0.06} className="mt-8 flex flex-wrap gap-2" aria-label="Our values">
               {VALUES.map((value) => (
-                <li
+                <StaggerItem
+                  as="li"
+                  y={8}
                   key={value}
                   className="rounded-ui border border-uc-border-interactive px-3 py-1 text-body-sm font-medium text-uc-text-secondary"
                 >
                   {value}
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
+            </Stagger>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Monitor, Moon, Sun } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import useTheme from "../../Hooks/useTheme";
 import { cn } from "../../Helpers/Utils/cn";
 
@@ -22,12 +23,24 @@ export default function ThemeToggle({ className }) {
       aria-label={`${label}. Switch to ${nextLabel}`}
       title={`${label} (click for ${nextLabel})`}
       className={cn(
-        "grid h-9 w-9 place-items-center rounded-ui border border-uc-border-interactive bg-uc-surface-layer-1",
+        "grid h-9 w-9 place-items-center overflow-hidden rounded-ui border border-uc-border-interactive bg-uc-surface-layer-1",
         "text-uc-text-secondary transition-colors hover:border-uc-accent hover:text-uc-text-primary",
         className,
       )}
     >
-      <Icon className="h-4 w-4" aria-hidden="true" />
+      {/* Same swap animation as Chess-Vault's ThemeToggle. */}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          exit={{ rotate: 90, scale: 0.6, opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="grid place-items-center"
+        >
+          <Icon className="h-4 w-4" aria-hidden="true" />
+        </motion.span>
+      </AnimatePresence>
     </button>
   );
 }

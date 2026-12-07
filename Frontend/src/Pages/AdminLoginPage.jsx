@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from "lucide-react";
+import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import Alert from "../Components/UI/Alert";
 import Button from "../Components/UI/Button";
@@ -48,7 +49,12 @@ export default function AdminLoginPage() {
     <main className="relative flex min-h-screen flex-col items-center justify-center bg-uc-background px-5 py-12">
       <ThemeToggle className="absolute right-5 top-5" />
 
-      <div className="w-full max-w-[25rem]">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-[25rem]"
+      >
         <div className="flex flex-col items-center text-center">
           <Logo />
           <h1 className="mt-8 font-display text-display-md text-uc-text-primary">Admin sign in</h1>
@@ -102,10 +108,8 @@ export default function AdminLoginPage() {
           </Button>
         </form>
 
-        <p className="mt-8 text-center text-body-sm text-uc-text-muted">
-          © {new Date().getFullYear()} Ultimate Consult
-        </p>
-      </div>
+        <p className="mt-8 text-center text-body-sm text-uc-text-muted">© {new Date().getFullYear()} Ultimate Consult</p>
+      </motion.div>
     </main>
   );
 }

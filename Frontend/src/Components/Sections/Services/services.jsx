@@ -1,5 +1,5 @@
 import { BookOpenCheck, ChartNoAxesCombined, Landmark, Lightbulb } from "lucide-react";
-import Reveal from "../../UI/Reveal";
+import { Stagger, StaggerItem } from "../../UI/Reveal";
 import SectionHeading from "../../UI/SectionHeading";
 import { BudgetVignette, FilingVignette, ReconcileVignette, ScenarioVignette } from "../../Visuals/ServiceVignettes";
 import { SERVICES } from "../../../Content/site";
@@ -22,15 +22,16 @@ export default function Services_Sec() {
           intro="Take a single service or the whole set. Either way, you deal with one accountable adviser who knows your business."
         />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <Stagger stagger={0.1} className="mt-14 grid gap-5 md:grid-cols-2">
           {SERVICES.map((service, index) => {
             const { icon: Icon, Vignette } = VISUALS[service.key];
             return (
-              <Reveal
+              <StaggerItem
                 as="article"
                 key={service.key}
-                delay={(index % 2) * 0.06}
-                className="group flex flex-col rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-3 transition-colors duration-200 hover:border-uc-border-interactive"
+                whileHover={{ y: -4 }}
+                transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                className="group flex flex-col rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-3 transition-[border-color,box-shadow] duration-200 hover:border-uc-border-interactive hover:shadow-raised"
               >
                 <Vignette />
 
@@ -58,10 +59,10 @@ export default function Services_Sec() {
                     ))}
                   </ul>
                 </div>
-              </Reveal>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

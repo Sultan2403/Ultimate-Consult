@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Alert from "../../UI/Alert";
 import Button from "../../UI/Button";
 import Field from "../../UI/Field";
+import Reveal from "../../UI/Reveal";
 import MeridianArcs from "../../Visuals/MeridianArcs";
 import { validateContactForm } from "../../../Helpers/Validation/contactFormValidation";
 import useCustomer from "../../../Hooks/useCustomer";
@@ -70,7 +72,10 @@ export default function Contact_Us() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto grid max-w-content overflow-hidden rounded-card border border-uc-border-base lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <Reveal
+        y={24}
+        className="mx-auto grid max-w-content overflow-hidden rounded-card border border-uc-border-base lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      >
         {/* Panel: deep navy in both themes. */}
         <div className="relative isolate flex flex-col overflow-hidden bg-uc-surface-inverse p-8 sm:p-10 lg:p-12">
           <MeridianArcs className="absolute -bottom-40 -right-40 -z-10 h-[30rem] w-[30rem] text-uc-text-on-inverse/[0.08]" />
@@ -109,8 +114,18 @@ export default function Contact_Us() {
 
         <div className="bg-uc-surface-layer-1 p-6 sm:p-10 lg:p-12">
           <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
-            {error && <Alert tone="error">{error}</Alert>}
-            {data?.message && <Alert tone="success">{data.message}</Alert>}
+            <AnimatePresence initial={false}>
+              {error && (
+                <motion.div key="error" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                  <Alert tone="error">{error}</Alert>
+                </motion.div>
+              )}
+              {data?.message && (
+                <motion.div key="success" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                  <Alert tone="success">{data.message}</Alert>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="First name" autoComplete="given-name" {...field("firstName")} />
@@ -144,7 +159,7 @@ export default function Contact_Us() {
             </Button>
           </form>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
