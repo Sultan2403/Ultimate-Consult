@@ -1,13 +1,14 @@
 import { BookOpenCheck, ChartNoAxesCombined, Landmark, Lightbulb } from "lucide-react";
 import Reveal from "../../UI/Reveal";
 import SectionHeading from "../../UI/SectionHeading";
+import { BudgetVignette, FilingVignette, ReconcileVignette, ScenarioVignette } from "../../Visuals/ServiceVignettes";
 import { SERVICES } from "../../../Content/site";
 
-const ICONS = {
-  accounting: BookOpenCheck,
-  tax: Landmark,
-  management: ChartNoAxesCombined,
-  advisory: Lightbulb,
+const VISUALS = {
+  accounting: { icon: BookOpenCheck, Vignette: ReconcileVignette },
+  tax: { icon: Landmark, Vignette: FilingVignette },
+  management: { icon: ChartNoAxesCombined, Vignette: BudgetVignette },
+  advisory: { icon: Lightbulb, Vignette: ScenarioVignette },
 };
 
 export default function Services_Sec() {
@@ -23,31 +24,40 @@ export default function Services_Sec() {
 
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           {SERVICES.map((service, index) => {
-            const Icon = ICONS[service.key];
+            const { icon: Icon, Vignette } = VISUALS[service.key];
             return (
               <Reveal
                 as="article"
                 key={service.key}
                 delay={(index % 2) * 0.06}
-                className="group flex flex-col rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-6 transition-colors duration-200 hover:border-uc-border-interactive sm:p-8"
+                className="group flex flex-col rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-3 transition-colors duration-200 hover:border-uc-border-interactive"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-11 w-11 place-items-center rounded-ui bg-uc-primary-soft text-uc-on-primary-soft">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-figure-sm text-uc-text-muted tnum">{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <h3 className="mt-6 font-display text-headline-lg text-uc-text-primary">{service.title}</h3>
-                <p className="mt-2 text-body-md text-uc-text-secondary">{service.desc}</p>
+                <Vignette />
 
-                <ul className="mt-6 border-t border-uc-border-base">
-                  {service.items.map((item) => (
-                    <li key={item} className="flex items-center gap-3 border-b border-uc-border-base py-2.5 text-body-sm text-uc-text-primary last:border-b-0">
-                      <span className="h-px w-3 shrink-0 bg-uc-accent" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex flex-1 flex-col px-3 pb-3 pt-5 sm:px-5 sm:pb-5">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-ui bg-uc-primary-soft text-uc-on-primary-soft">
+                      <Icon className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-display text-headline-lg text-uc-text-primary">{service.title}</h3>
+                    <span className="ml-auto font-mono text-figure-sm text-uc-text-muted tnum">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-body-md text-uc-text-secondary">{service.desc}</p>
+
+                  <ul className="mt-5 border-t border-uc-border-base">
+                    {service.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-center gap-3 border-b border-uc-border-base py-2.5 text-body-sm text-uc-text-primary last:border-b-0"
+                      >
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-uc-accent" aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </Reveal>
             );
           })}

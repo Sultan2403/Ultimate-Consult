@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import ProtectedRoute from "./Components/ProtectedRoute";
 import Footer from "./Components/Footer/footer";
 import Header from "./Components/Header/header";
@@ -10,6 +10,7 @@ import Problems_Sec from "./Components/Sections/Problems/problems";
 import Process_Sec from "./Components/Sections/Process/process";
 import Services_Sec from "./Components/Sections/Services/services";
 import ThemeProvider from "./Contexts/ThemeProvider";
+import ErrorBoundary from "./Components/System/ErrorBoundary";
 import Spinner from "./Components/UI/Spinner";
 
 // Admin pages load on demand so public visitors never download them.
@@ -40,10 +41,17 @@ function HomePage() {
   );
 }
 
+// Route-level boundary: a crash on one page is cleared by navigating to another.
+function RouteBoundary({ children }) {
+  const { pathname } = useLocation();
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
+}
+
 function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter basename="/Ultimate-Consult">
+      <BrowserRouter>
+        <RouteBoundary>
         <Suspense
           fallback={
             <div className="grid min-h-screen place-items-center bg-uc-background">
@@ -72,6 +80,7 @@ function App() {
           />
         </Routes>
         </Suspense>
+        </RouteBoundary>
       </BrowserRouter>
     </ThemeProvider>
   );

@@ -55,18 +55,18 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Source Serif 4"', "Georgia", "serif"],
-        body: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
-        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        display: ["Manrope", "system-ui", "sans-serif"],
+        body: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
         mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
       fontSize: {
-        // Display & headline-lg: Source Serif 4 (pair with font-display).
-        "display-xl": ["clamp(2.375rem, 4.6vw, 3.5rem)", { lineHeight: "1.08", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "display-lg": ["clamp(2rem, 3.4vw, 2.75rem)", { lineHeight: "1.12", letterSpacing: "-0.018em", fontWeight: "600" }],
-        "display-md": ["clamp(1.625rem, 2.5vw, 2.125rem)", { lineHeight: "1.18", letterSpacing: "-0.015em", fontWeight: "600" }],
-        "headline-lg": ["1.5rem", { lineHeight: "2rem", letterSpacing: "-0.01em", fontWeight: "600" }],
-        // Headline-md and below: IBM Plex Sans.
+        // Display & headline-lg: Manrope (pair with font-display).
+        "display-xl": ["clamp(2.375rem, 4.6vw, 3.625rem)", { lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "800" }],
+        "display-lg": ["clamp(2rem, 3.4vw, 2.75rem)", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "800" }],
+        "display-md": ["clamp(1.625rem, 2.5vw, 2.125rem)", { lineHeight: "1.15", letterSpacing: "-0.025em", fontWeight: "800" }],
+        "headline-lg": ["1.375rem", { lineHeight: "1.875rem", letterSpacing: "-0.015em", fontWeight: "700" }],
+        // Headline-md and below: Inter.
         "headline-md": ["1.25rem", { lineHeight: "1.75rem", letterSpacing: "-0.005em", fontWeight: "600" }],
         "headline-sm": ["1.0625rem", { lineHeight: "1.5rem", fontWeight: "600" }],
         "body-lg": ["1.125rem", { lineHeight: "1.75rem" }],
@@ -79,19 +79,19 @@ export default {
         "label-caps": ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.1em", fontWeight: "600" }],
       },
       borderRadius: {
-        ui: "0.25rem", // buttons, inputs, pills, small cards
-        card: "0.375rem", // cards and panels
+        ui: "0.625rem", // buttons, inputs, pills, small cards (10px)
+        card: "0.875rem", // cards and panels (14px)
       },
       boxShadow: {
         // Depth comes from value steps and hairlines; this is only for floating layers (menus, sticky header).
-        raised: "0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.18)",
+        raised: "0 1px 2px rgb(16 24 40 / 0.05), 0 12px 32px -12px rgb(16 24 40 / 0.22)",
       },
       maxWidth: {
         content: "1160px",
         prose: "62ch",
       },
       transitionTimingFunction: {
-        ledger: "cubic-bezier(0.22, 1, 0.36, 1)",
+        smooth: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

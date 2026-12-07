@@ -1,5 +1,5 @@
 /*
- * Ultimate Consult design tokens: "Ledger".
+ * Ultimate Consult design tokens: "Meridian".
  * The written spec lives in DESIGN.md, LIGHT_MODE_DESIGN.md and DARK_MODE_DESIGN.md.
  *
  * Colours are bare RGB channels so Tailwind can apply opacity:
@@ -14,84 +14,84 @@
   color-scheme: light;
 
   /* Canvas & surface layers */
-  --color-uc-background: 246 245 240; /* #F6F5F0  ledger paper: page background */
-  --color-uc-canvas: 239 238 231; /* #EFEEE7  recessed bands between sections */
+  --color-uc-background: 245 247 251; /* #F5F7FB  cool paper: page background */
+  --color-uc-canvas: 236 240 247; /* #ECF0F7  recessed bands between sections */
   --color-uc-surface-layer-1: 255 255 255; /* #FFFFFF  cards, panels, inputs */
-  --color-uc-surface-layer-2: 238 240 234; /* #EEF0EA  inset wells, hover rows, selected */
-  --color-uc-surface-inverse: 15 43 34; /* #0F2B22  deep ledger-green bands (footer, contact panel) */
+  --color-uc-surface-layer-2: 238 242 248; /* #EEF2F8  inset wells, hover rows, selected */
+  --color-uc-surface-inverse: 12 26 75; /* #0C1A4B  deep navy bands (contact panel, footer) */
 
   /* Text */
-  --color-uc-text-primary: 20 33 28; /* #14211C  headings, body, figures */
-  --color-uc-text-secondary: 74 87 81; /* #4A5751  descriptions, supporting copy */
-  --color-uc-text-muted: 97 109 102; /* #616D66  metadata, timestamps, hints */
-  --color-uc-text-on-inverse: 236 241 237; /* #ECF1ED  text on surface-inverse */
-  --color-uc-text-on-inverse-muted: 163 184 174; /* #A3B8AE  secondary text on surface-inverse */
+  --color-uc-text-primary: 16 24 40; /* #101828  headings, body, figures */
+  --color-uc-text-secondary: 71 84 103; /* #475467  descriptions, supporting copy */
+  --color-uc-text-muted: 93 107 130; /* #5D6B82  metadata, timestamps, hints */
+  --color-uc-text-on-inverse: 232 237 251; /* #E8EDFB  text on surface-inverse */
+  --color-uc-text-on-inverse-muted: 169 182 218; /* #A9B6DA  secondary text on surface-inverse */
 
   /* Borders & rules */
-  --color-uc-border-base: 223 226 218; /* #DFE2DA  hairline rules, card outlines, dividers */
-  --color-uc-border-interactive: 201 207 198; /* #C9CFC6  buttons, focusable outlines */
-  --color-uc-border-strong: 131 142 135; /* #838E87  form controls (3:1 against surfaces) */
-  --color-uc-border-on-inverse: 38 70 58; /* #26463A  rules on surface-inverse */
+  --color-uc-border-base: 221 227 238; /* #DDE3EE  hairline rules, card outlines, dividers */
+  --color-uc-border-interactive: 196 205 221; /* #C4CDDD  buttons, focusable outlines */
+  --color-uc-border-strong: 131 144 168; /* #8390A8  form controls (3:1 against surfaces) */
+  --color-uc-border-on-inverse: 36 53 122; /* #24357A  rules on surface-inverse */
 
-  /* Brand: ledger green (primary) */
-  --color-uc-primary: 15 76 58; /* #0F4C3A */
-  --color-uc-primary-hover: 11 61 46; /* #0B3D2E */
+  /* Brand: meridian blue (primary) */
+  --color-uc-primary: 29 63 209; /* #1D3FD1 */
+  --color-uc-primary-hover: 23 51 176; /* #1733B0 */
   --color-uc-on-primary: 255 255 255; /* #FFFFFF */
-  --color-uc-primary-soft: 225 237 230; /* #E1EDE6  tinted containers, icon wells */
-  --color-uc-on-primary-soft: 15 76 58; /* #0F4C3A */
+  --color-uc-primary-soft: 231 236 253; /* #E7ECFD  tinted containers, icon wells */
+  --color-uc-on-primary-soft: 29 63 209; /* #1D3FD1 */
 
-  /* Brand: brass (accent = result or action; see DESIGN.md) */
-  --color-uc-accent: 183 121 31; /* #B7791F  rules, markers, focus ring; fills only */
-  --color-uc-accent-hover: 160 104 24; /* #A06818 */
-  --color-uc-accent-text: 138 90 18; /* #8A5A12  accent used as text (5.4:1 on paper) */
-  --color-uc-on-accent: 26 20 5; /* #1A1405 */
-  --color-uc-accent-on-inverse: 224 169 74; /* #E0A94A  accent on surface-inverse */
+  /* Brand: teal (accent = result or action; see DESIGN.md) */
+  --color-uc-accent: 14 159 154; /* #0E9F9A  rules, markers, focus ring, chart highlights; fills only */
+  --color-uc-accent-hover: 11 138 134; /* #0B8A86 */
+  --color-uc-accent-text: 10 116 112; /* #0A7470  accent used as text (5.2:1 on paper) */
+  --color-uc-on-accent: 3 38 34; /* #032622 */
+  --color-uc-accent-on-inverse: 61 214 198; /* #3DD6C6  accent on surface-inverse */
 
   /* Status (each passes 4.5:1 as text; use /10 or /15 for tinted fills) */
-  --color-uc-success: 28 116 73; /* #1C7449 */
-  --color-uc-warning: 154 88 0; /* #9A5800 */
-  --color-uc-error: 180 35 24; /* #B42318 */
+  --color-uc-success: 18 116 74; /* #12744A */
+  --color-uc-warning: 163 90 0; /* #A35A00 */
+  --color-uc-error: 192 53 43; /* #C0352B */
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
   /* Canvas & surface layers */
-  --color-uc-background: 12 19 16; /* #0C1310 */
-  --color-uc-canvas: 9 15 12; /* #090F0C */
-  --color-uc-surface-layer-1: 18 27 23; /* #121B17 */
-  --color-uc-surface-layer-2: 25 36 31; /* #19241F */
-  --color-uc-surface-inverse: 10 30 23; /* #0A1E17  stays deep green; separated by its rule */
+  --color-uc-background: 10 15 29; /* #0A0F1D */
+  --color-uc-canvas: 7 11 22; /* #070B16 */
+  --color-uc-surface-layer-1: 17 26 45; /* #111A2D */
+  --color-uc-surface-layer-2: 23 33 58; /* #17213A */
+  --color-uc-surface-inverse: 19 36 92; /* #13245C  stays navy, a step bluer than the page */
 
   /* Text */
-  --color-uc-text-primary: 231 236 232; /* #E7ECE8 */
-  --color-uc-text-secondary: 176 189 182; /* #B0BDB6 */
-  --color-uc-text-muted: 133 148 140; /* #85948C */
-  --color-uc-text-on-inverse: 236 241 237; /* #ECF1ED */
-  --color-uc-text-on-inverse-muted: 163 184 174; /* #A3B8AE */
+  --color-uc-text-primary: 231 236 247; /* #E7ECF7 */
+  --color-uc-text-secondary: 178 189 211; /* #B2BDD3 */
+  --color-uc-text-muted: 135 147 174; /* #8793AE */
+  --color-uc-text-on-inverse: 232 237 251; /* #E8EDFB */
+  --color-uc-text-on-inverse-muted: 169 182 218; /* #A9B6DA */
 
   /* Borders & rules */
-  --color-uc-border-base: 34 46 41; /* #222E29 */
-  --color-uc-border-interactive: 50 64 57; /* #324039 */
-  --color-uc-border-strong: 94 110 102; /* #5E6E66 */
-  --color-uc-border-on-inverse: 36 62 52; /* #243E34 */
+  --color-uc-border-base: 31 42 68; /* #1F2A44 */
+  --color-uc-border-interactive: 47 60 92; /* #2F3C5C */
+  --color-uc-border-strong: 86 101 138; /* #56658A */
+  --color-uc-border-on-inverse: 45 66 140; /* #2D428C */
 
-  /* Brand: ledger green (primary) */
-  --color-uc-primary: 92 196 154; /* #5CC49A */
-  --color-uc-primary-hover: 122 212 176; /* #7AD4B0 */
-  --color-uc-on-primary: 6 39 27; /* #06271B */
-  --color-uc-primary-soft: 20 52 41; /* #143429 */
-  --color-uc-on-primary-soft: 140 214 182; /* #8CD6B6 */
+  /* Brand: meridian blue (primary) */
+  --color-uc-primary: 124 156 255; /* #7C9CFF */
+  --color-uc-primary-hover: 157 180 255; /* #9DB4FF */
+  --color-uc-on-primary: 10 20 64; /* #0A1440 */
+  --color-uc-primary-soft: 24 36 90; /* #18245A */
+  --color-uc-on-primary-soft: 175 193 255; /* #AFC1FF */
 
-  /* Brand: brass */
-  --color-uc-accent: 224 169 74; /* #E0A94A */
-  --color-uc-accent-hover: 236 186 100; /* #ECBA64 */
-  --color-uc-accent-text: 224 169 74; /* #E0A94A */
-  --color-uc-on-accent: 31 21 4; /* #1F1504 */
-  --color-uc-accent-on-inverse: 224 169 74; /* #E0A94A */
+  /* Brand: teal */
+  --color-uc-accent: 61 214 198; /* #3DD6C6 */
+  --color-uc-accent-hover: 107 226 214; /* #6BE2D6 */
+  --color-uc-accent-text: 61 214 198; /* #3DD6C6 */
+  --color-uc-on-accent: 3 38 34; /* #032622 */
+  --color-uc-accent-on-inverse: 61 214 198; /* #3DD6C6 */
 
   /* Status */
-  --color-uc-success: 76 195 138; /* #4CC38A */
-  --color-uc-warning: 240 160 75; /* #F0A04B */
-  --color-uc-error: 240 123 110; /* #F07B6E */
+  --color-uc-success: 70 201 138; /* #46C98A */
+  --color-uc-warning: 242 168 72; /* #F2A848 */
+  --color-uc-error: 242 131 122; /* #F2837A */
 }

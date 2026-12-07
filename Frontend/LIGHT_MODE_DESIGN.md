@@ -1,6 +1,6 @@
-# Light mode: Ledger Paper
+# Light mode: Meridian Day
 
-Warm off-white paper, dark green-black ink, deep ledger-green brand and brass for totals and actions. It should feel like a well-kept set of accounts: quiet and exact.
+Cool blue-white paper, near-black navy ink, a strong meridian blue and teal for totals and actions. Crisp and confident, like a well-designed finance product.
 
 Tokens are defined under `:root, [data-theme="light"]` in [`src/tokens.css`](src/tokens.css). See [DESIGN.md](DESIGN.md) for roles and rules.
 
@@ -8,28 +8,29 @@ Tokens are defined under `:root, [data-theme="light"]` in [`src/tokens.css`](src
 
 | Role | Token | Hex | Notes |
 | :--- | :--- | :--- | :--- |
-| Paper | `uc-background` | `#F6F5F0` | Warm, slightly yellowed, never pure white |
-| Recessed band | `uc-canvas` | `#EFEEE7` | Alternating section bands |
-| Sheet | `uc-surface-layer-1` | `#FFFFFF` | Cards and inputs sit "on" the paper |
-| Inset | `uc-surface-layer-2` | `#EEF0EA` | Faint green-grey; hover rows, table heads |
-| Green band | `uc-surface-inverse` | `#0F2B22` | Contact panel and footer |
-| Ink | `uc-text-primary` | `#14211C` | 15.2:1 on paper |
-| Commentary | `uc-text-secondary` | `#4A5751` | 6.9:1 on paper |
-| Margin notes | `uc-text-muted` | `#616D66` | 5.0:1 on paper, 4.8:1 on inset |
-| Rule | `uc-border-base` | `#DFE2DA` | Hairlines |
-| Interactive rule | `uc-border-interactive` | `#C9CFC6` | Secondary buttons, tags |
-| Control rule | `uc-border-strong` | `#838E87` | Input borders, 3.3:1 on white |
-| Ledger green | `uc-primary` | `#0F4C3A` | 9.1:1 on paper; white text on it 9.9:1 |
-| Green hover | `uc-primary-hover` | `#0B3D2E` | |
-| Green tint | `uc-primary-soft` | `#E1EDE6` | Icon wells |
-| Brass | `uc-accent` | `#B7791F` | 3.3:1: rules, markers and focus ring only |
-| Brass text | `uc-accent-text` | `#8A5A12` | 5.4:1 on paper |
-| Success | `uc-success` | `#1C7449` | 5.3:1 |
-| Warning | `uc-warning` | `#9A5800` | 5.1:1 |
-| Error | `uc-error` | `#B42318` | 6.0:1 |
+| Page | `uc-background` | `#F5F7FB` | Cool off-white, never pure white |
+| Recessed band | `uc-canvas` | `#ECF0F7` | Alternating section bands |
+| Card | `uc-surface-layer-1` | `#FFFFFF` | Cards and inputs sit on the page |
+| Inset | `uc-surface-layer-2` | `#EEF2F8` | Illustration frames, hover rows, table heads |
+| Navy band | `uc-surface-inverse` | `#0C1A4B` | Contact panel, footer, founder placeholder |
+| Ink | `uc-text-primary` | `#101828` | 16.6:1 on page |
+| Secondary | `uc-text-secondary` | `#475467` | 7.2:1 on page |
+| Muted | `uc-text-muted` | `#5D6B82` | 5.0:1 on page, 4.8:1 on inset |
+| Rule | `uc-border-base` | `#DDE3EE` | Hairlines |
+| Interactive rule | `uc-border-interactive` | `#C4CDDD` | Secondary buttons, tags |
+| Control rule | `uc-border-strong` | `#8390A8` | Input borders, 3.2:1 on white |
+| Meridian blue | `uc-primary` | `#1D3FD1` | 7.3:1 on page; white text on it 7.8:1 |
+| Blue hover | `uc-primary-hover` | `#1733B0` | |
+| Blue tint | `uc-primary-soft` | `#E7ECFD` | Icon wells |
+| Teal | `uc-accent` | `#0E9F9A` | 3.0:1: fills, rules, markers and focus ring only |
+| Teal text | `uc-accent-text` | `#0A7470` | 5.2:1 on page |
+| Success | `uc-success` | `#12744A` | 4.9:1 on page, 4.5:1 on inset |
+| Warning | `uc-warning` | `#A35A00` | 4.9:1 |
+| Error | `uc-error` | `#C0352B` | 5.2:1 |
 
 ## Notes
 
-- Cards are white on warm paper, so the white reads as a sheet laid on the desk. Don't put white cards on a white section.
-- The green band (`surface-inverse`) is the only large dark area in light mode. Use it at most twice per page (contact, footer).
-- `theme-color` meta for light is `#F6F5F0`.
+- White cards on the cool page read as a sheet laid on a desk. Don't put white cards on a white section.
+- The navy band is the only large dark area in light mode. Use it at most twice per page (contact, footer), plus the founder placeholder.
+- Text on a teal fill uses `uc-on-accent` (dark), never white.
+- `theme-color` meta for light is `#F5F7FB`.

@@ -26,12 +26,22 @@ export default function LedgerCard() {
         {LINES.map((line) => (
           <div
             key={line.label}
-            className={line.rule ? "flex h-8 items-center justify-between border-t border-uc-text-primary/60" : "flex h-8 items-center justify-between"}
+            className={
+              line.rule
+                ? "flex h-8 items-center justify-between border-t border-uc-text-primary/60"
+                : "flex h-8 items-center justify-between"
+            }
           >
             <dt className={line.muted ? "text-body-sm text-uc-text-secondary" : "text-body-sm font-medium text-uc-text-primary"}>
               {line.label}
             </dt>
-            <dd className={line.muted ? "font-mono text-figure-sm text-uc-text-secondary tnum" : "font-mono text-figure-sm text-uc-text-primary tnum"}>
+            <dd
+              className={
+                line.muted
+                  ? "font-mono text-figure-sm text-uc-text-secondary tnum"
+                  : "font-mono text-figure-sm text-uc-text-primary tnum"
+              }
+            >
               ₦{line.amount}
             </dd>
           </div>

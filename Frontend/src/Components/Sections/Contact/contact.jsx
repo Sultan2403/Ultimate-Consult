@@ -3,6 +3,7 @@ import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import Alert from "../../UI/Alert";
 import Button from "../../UI/Button";
 import Field from "../../UI/Field";
+import MeridianArcs from "../../Visuals/MeridianArcs";
 import { validateContactForm } from "../../../Helpers/Validation/contactFormValidation";
 import useCustomer from "../../../Hooks/useCustomer";
 import { CONTACT } from "../../../Content/site";
@@ -70,8 +71,9 @@ export default function Contact_Us() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="px-5 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto grid max-w-content overflow-hidden rounded-card border border-uc-border-base lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        {/* Panel: deep ledger green in both themes. */}
-        <div className="flex flex-col bg-uc-surface-inverse p-8 sm:p-10 lg:p-12">
+        {/* Panel: deep navy in both themes. */}
+        <div className="relative isolate flex flex-col overflow-hidden bg-uc-surface-inverse p-8 sm:p-10 lg:p-12">
+          <MeridianArcs className="absolute -bottom-40 -right-40 -z-10 h-[30rem] w-[30rem] text-uc-text-on-inverse/[0.08]" />
           <p className="flex items-center gap-3 text-label-caps uppercase text-uc-accent-on-inverse">
             <span className="h-px w-6 bg-uc-accent-on-inverse" aria-hidden="true" />
             Book a consultation

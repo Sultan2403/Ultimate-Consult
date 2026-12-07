@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "../../UI/Reveal";
+import MeridianArcs from "../../Visuals/MeridianArcs";
 import SectionHeading from "../../UI/SectionHeading";
 import { FOUNDER, MISSION, VALUES } from "../../../Content/site";
 import { cn } from "../../../Helpers/Utils/cn";
@@ -15,14 +16,18 @@ function Portrait() {
     );
   }
 
-  // Placeholder until a photo is supplied: initials on ruled paper.
+  // Placeholder until a photo is supplied: initials on a navy panel with the meridian motif.
   return (
     <div
       role="img"
       aria-label={`${FOUNDER.name}, ${FOUNDER.credential}`}
-      className="ledger-ruled grid aspect-[4/5] w-full place-items-center rounded-card border border-uc-border-base bg-uc-surface-layer-1"
+      className="relative grid aspect-[4/5] w-full place-items-center overflow-hidden rounded-card bg-uc-surface-inverse"
     >
-      <span className="font-display text-[5.5rem] font-semibold leading-none tracking-tight text-uc-primary">{FOUNDER.initials}</span>
+      <MeridianArcs className="absolute -bottom-1/4 -right-1/3 h-[130%] text-uc-text-on-inverse/10" />
+      <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-uc-accent-on-inverse/15 blur-3xl" aria-hidden="true" />
+      <span className="relative font-display text-[6rem] font-extrabold leading-none tracking-tight text-uc-text-on-inverse">
+        {FOUNDER.initials}
+      </span>
     </div>
   );
 }
@@ -33,7 +38,17 @@ export default function About_Sec() {
       <div className="mx-auto max-w-content">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
-            <Portrait />
+            <div className="relative">
+              <Portrait />
+              <div className="absolute -right-3 bottom-6 flex items-center gap-3 rounded-card border border-uc-border-base bg-uc-surface-layer-1 px-4 py-3 shadow-raised">
+                <span className="font-display text-headline-lg text-uc-primary">{FOUNDER.credential}</span>
+                <span className="text-body-sm leading-tight text-uc-text-secondary">
+                  Fellow Chartered
+                  <br />
+                  Accountant
+                </span>
+              </div>
+            </div>
             <div className="mt-4 flex items-start justify-between gap-4">
               <div>
                 <p className="font-display text-headline-md text-uc-text-primary">
@@ -82,7 +97,10 @@ export default function About_Sec() {
 
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Our values">
               {VALUES.map((value) => (
-                <li key={value} className="rounded-ui border border-uc-border-interactive px-3 py-1 text-body-sm font-medium text-uc-text-secondary">
+                <li
+                  key={value}
+                  className="rounded-ui border border-uc-border-interactive px-3 py-1 text-body-sm font-medium text-uc-text-secondary"
+                >
                   {value}
                 </li>
               ))}
