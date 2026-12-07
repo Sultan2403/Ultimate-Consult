@@ -1,73 +1,42 @@
-import { useState, useEffect } from "react";
-import { Button, TextField } from "@mui/material";
+// Dormant: the paid-consultation flow is switched off (see ConsultationPaymentPage.jsx).
+// Note that useCustomer does not expose initializePayment yet; add it before reviving this.
+import { useEffect, useState } from "react";
 import { CreditCard } from "lucide-react";
+import Alert from "../../UI/Alert";
+import Button from "../../UI/Button";
+import Field from "../../UI/Field";
 import useCustomer from "../../../Hooks/useCustomer";
 
 export default function ConsultationPaymentCard() {
   const { initializePayment, loading, data, error } = useCustomer();
   const [email, setEmail] = useState("");
 
-  const handleStartPayment = async (e) => {
-    e.preventDefault();
+  const handleStartPayment = (event) => {
+    event.preventDefault();
     if (!email.trim()) return;
-
     initializePayment(email.trim());
   };
 
   useEffect(() => {
-    if (data?.success) {
-      window.location.href = data?.authorization_url;
-    }
+    if (data?.success) window.location.href = data?.authorization_url;
   }, [data]);
 
   return (
-    <div className="bg-white p-8 md:p-10 rounded-3xl shadow-lg max-w-3xl mx-auto w-full flex flex-col gap-6">
-      <div className="text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-dark">
-          Pay to Continue
-        </h2>
-        <p className="text-gray-500 text-base md:text-lg mt-1">
-          Complete payment first, then you will be redirected to submit your
-          consultation details.
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-6 rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-6 sm:p-8">
+      <div>
+        <h2 className="font-display text-display-md text-uc-text-primary">Pay to continue</h2>
+        <p className="mt-2 text-body-md text-uc-text-secondary">
+          Complete payment first, then you will be redirected to submit your consultation details.
         </p>
       </div>
 
-      {error && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
-          {error?.response?.data?.message ||
-            "Unable to initialize payment. Please try again."}
-        </div>
-      )}
+      {error && <Alert>{error?.response?.data?.message || "Unable to start payment. Please try again."}</Alert>}
 
       <form className="flex flex-col gap-4" onSubmit={handleStartPayment}>
-        <TextField
-          label="Email Address"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          fullWidth
-          required
-        />
-
-        <Button
-          variant="contained"
-          size="large"
-          type="submit"
-          disabled={loading}
-          endIcon={<CreditCard />}
-          sx={{
-            backgroundColor: "#0247f5",
-            "&:hover": { backgroundColor: "#3B82F6" },
-            "&:disabled": { backgroundColor: "#9CA3AF" },
-            fontSize: "20px",
-            fontWeight: 500,
-            paddingY: "10px",
-            borderRadius: "1rem",
-            textTransform: "none",
-            transition: "all 0.3s ease",
-          }}
-        >
-          {loading ? "Redirecting..." : "Pay ₦50,000"}
+        <Field label="Email address" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
+        <Button type="submit" size="lg" fullWidth loading={loading} loadingText="Redirecting…">
+          Pay ₦50,000
+          <CreditCard className="h-4 w-4" aria-hidden="true" />
         </Button>
       </form>
     </div>

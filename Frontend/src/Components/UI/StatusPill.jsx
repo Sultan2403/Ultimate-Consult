@@ -2,16 +2,16 @@ import { cn } from "../../Helpers/Utils/cn";
 
 // Keys match the backend's consultationStatus enum.
 const styles = {
-  Pending: "bg-uc-warning/15 text-uc-warning",
-  Completed: "bg-uc-success/15 text-uc-success",
-  Cancelled: "bg-uc-muted/15 text-uc-muted",
+  Pending: "bg-uc-warning/10 text-uc-warning",
+  Completed: "bg-uc-success/10 text-uc-success",
+  Cancelled: "bg-uc-text-muted/10 text-uc-text-muted",
 };
 
-export default function StatusPill({ status, className }) {
+export default function StatusPill({ status = "Pending", className }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-body-sm font-semibold",
+        "inline-flex items-center gap-1.5 rounded-ui px-2 py-0.5 text-body-sm font-semibold",
         styles[status] ?? styles.Cancelled,
         className,
       )}

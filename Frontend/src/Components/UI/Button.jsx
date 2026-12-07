@@ -1,10 +1,16 @@
+import { Link } from "react-router-dom";
 import { cn } from "../../Helpers/Utils/cn";
 
 const variants = {
-  primary: "bg-uc-primary text-uc-on-primary hover:bg-uc-primary/90 shadow-sm",
-  secondary: "border border-uc-border-strong bg-uc-surface text-uc-text hover:bg-uc-surface-2",
-  ghost: "text-uc-muted hover:bg-uc-surface-2 hover:text-uc-text",
+  // The one high-emphasis action per view.
+  primary: "bg-uc-primary text-uc-on-primary hover:bg-uc-primary-hover",
+  // Quiet partner to primary.
+  secondary:
+    "border border-uc-border-interactive bg-uc-surface-layer-1 text-uc-text-primary hover:border-uc-border-strong hover:bg-uc-surface-layer-2",
+  ghost: "text-uc-text-secondary hover:bg-uc-surface-layer-2 hover:text-uc-text-primary",
   destructive: "border border-uc-error/40 text-uc-error hover:bg-uc-error/10",
+  // For use on surface-inverse bands only.
+  inverse: "bg-uc-text-on-inverse text-uc-surface-inverse hover:bg-uc-text-on-inverse/90",
 };
 
 const sizes = {
@@ -13,16 +19,40 @@ const sizes = {
   lg: "h-12 px-6 text-body-md",
 };
 
-/** Renders a <button>, or an <a> when `href` is given. */
-export default function Button({ variant = "primary", size = "md", href, className, children, ...props }) {
+/**
+ * Renders a <button>; an <a> when `href` is given; a router <Link> when `to` is given.
+ * `loading` disables the button and swaps in `loadingText`.
+ */
+export default function Button({
+  variant = "primary",
+  size = "md",
+  href,
+  to,
+  loading = false,
+  loadingText,
+  fullWidth = false,
+  className,
+  children,
+  type = "button",
+  disabled,
+  ...props
+}) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-ui font-semibold transition-colors duration-150",
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-uc-accent",
-    "disabled:pointer-events-none disabled:opacity-45",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-ui font-semibold",
+    "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50",
     variants[variant],
     sizes[size],
+    fullWidth && "w-full",
     className,
   );
+
+  if (to) {
+    return (
+      <Link to={to} className={classes} {...props}>
+        {children}
+      </Link>
+    );
+  }
 
   if (href) {
     return (
@@ -33,8 +63,8 @@ export default function Button({ variant = "primary", size = "md", href, classNa
   }
 
   return (
-    <button type="button" className={classes} {...props}>
-      {children}
+    <button type={type} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
+      {loading && loadingText ? loadingText : children}
     </button>
   );
 }

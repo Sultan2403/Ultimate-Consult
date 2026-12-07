@@ -1,69 +1,93 @@
-import { Eye, ShieldCheck, Target } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Reveal from "../../UI/Reveal";
+import SectionHeading from "../../UI/SectionHeading";
+import { FOUNDER, MISSION, VALUES } from "../../../Content/site";
+import { cn } from "../../../Helpers/Utils/cn";
 
-const aboutImage =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAHI5-UocDKsn06P1SXnO_Zxnx8T3Ssb0lwvpDbqCr_GdPBRldLCA7bdtMfRUJJ_ShgZqHuGS6LKahA_-mTOZlBNi0Enthp5N7yReW1ZOKnELSEJkMDiiyiEchr6rP7HaCg1IaWeHkOubE70s1-208FVUOCTN2-5Q8MoTdwvUrCxPMOo7Z0nCVjkr8fYC3Y6n_OVVYnR4U7diUTAYX4j5aiU8HwSiKP_EtM23jCq6ToSGOYjBT30g38_xAE89qByxInRZJRTUAF4XE";
+function Portrait() {
+  if (FOUNDER.photo) {
+    return (
+      <img
+        src={FOUNDER.photo}
+        alt={`${FOUNDER.name}, ${FOUNDER.credential}`}
+        className="aspect-[4/5] w-full rounded-card border border-uc-border-base object-cover"
+      />
+    );
+  }
 
-const valueCards = [
-  {
-    icon: <Target size={18} />,
-    title: "Our Mission",
-    desc: "To empower businesses through precise financial management and reliable advisory services that drive sustainable growth.",
-  },
-  {
-    icon: <Eye size={18} />,
-    title: "Our Vision",
-    desc: "To be the most trusted financial partner for growing enterprises in the digital economy, recognized for excellence and innovation.",
-  },
-];
-
-const coreValues = ["Integrity", "Accuracy", "Support", "Professionalism"];
+  // Placeholder until a photo is supplied: initials on ruled paper.
+  return (
+    <div
+      role="img"
+      aria-label={`${FOUNDER.name}, ${FOUNDER.credential}`}
+      className="ledger-ruled grid aspect-[4/5] w-full place-items-center rounded-card border border-uc-border-base bg-uc-surface-layer-1"
+    >
+      <span className="font-display text-[5.5rem] font-semibold leading-none tracking-tight text-uc-primary">{FOUNDER.initials}</span>
+    </div>
+  );
+}
 
 export default function About_Sec() {
   return (
-    <section id="about" className="reveal-on-scroll bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-14 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 md:text-sm">About Us</span>
-            <h2 className="mb-4 mt-3 text-3xl font-semibold text-black md:text-4xl">Who We Are</h2>
-            <p className="text-base leading-relaxed text-slate-600 md:text-lg">
-              Ultimate Consult is a premium accounting firm dedicated to providing business owners with the fiscal clarity they need to thrive. We bridge the gap between complex financial data and actionable business strategy.
-            </p>
-          </div>
-
-          <div className="h-[250px] overflow-hidden rounded-3xl border border-slate-100 shadow-xl sm:h-[320px] lg:h-[400px]">
-            <img src={aboutImage} alt="Our Professional Team" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
-          </div>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {valueCards.map((card) => (
-            <article key={card.title} className="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl lg:p-8">
-              <div className="mb-6 inline-flex rounded-2xl bg-emerald-100 p-3 text-emerald-700 transition duration-300 group-hover:scale-110 group-hover:bg-emerald-200 group-hover:text-emerald-800 group-hover:shadow-[0_0_24px_rgba(16,185,129,0.45)]">
-                {card.icon}
+    <section id="about" aria-labelledby="about-title" className="px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-content">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
+            <Portrait />
+            <div className="mt-4 flex items-start justify-between gap-4">
+              <div>
+                <p className="font-display text-headline-md text-uc-text-primary">
+                  {FOUNDER.name}, {FOUNDER.credential}
+                </p>
+                <p className="text-body-sm text-uc-text-secondary">{FOUNDER.role}</p>
               </div>
-              <h3 className="mb-3 text-2xl font-semibold text-slate-900">{card.title}</h3>
-              <p className="text-sm leading-relaxed text-slate-600">{card.desc}</p>
-            </article>
-          ))}
+              <a
+                href={FOUNDER.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 rounded-ui py-1 text-body-sm font-semibold text-uc-primary hover:underline"
+              >
+                LinkedIn
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+          </Reveal>
 
-          <article className="rounded-3xl bg-slate-950 p-6 text-white shadow-lg lg:p-8">
-            <h3 className="mb-6 text-2xl font-semibold">Our Core Values</h3>
-            <div className="grid grid-cols-2 gap-3">
-              {coreValues.map((value) => (
-                <div
-                  key={value}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-emerald-300/40 hover:bg-emerald-400/10 hover:shadow-[0_0_22px_rgba(52,211,153,0.25)]"
-                >
-                  <ShieldCheck
-                    size={16}
-                    className="mx-auto mb-2 text-emerald-400 transition duration-300 hover:drop-shadow-[0_0_10px_rgba(16,185,129,0.95)]"
-                  />
-                  <p className="text-xs font-semibold">{value}</p>
-                </div>
+          <div>
+            <SectionHeading id="about-title" eyebrow="About" title="Experienced, accountable and hands-on." />
+
+            <div className="mt-6 max-w-prose space-y-4 text-body-lg text-uc-text-secondary">
+              {FOUNDER.bio.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-          </article>
+
+            <dl className="mt-8 grid grid-cols-2 border-y border-uc-border-base">
+              {FOUNDER.stats.map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className={cn("flex flex-col-reverse gap-1 py-5", index ? "border-l border-uc-border-base pl-6" : "pr-6")}
+                >
+                  <dt className="text-body-sm text-uc-text-secondary">{stat.label}</dt>
+                  <dd className="font-display text-display-md text-uc-text-primary tnum">{stat.figure}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <blockquote className="mt-8 border-l-2 border-uc-accent pl-5">
+              <p className="text-label-caps uppercase text-uc-text-muted">Our mission</p>
+              <p className="mt-2 font-display text-headline-lg font-medium text-uc-text-primary">{MISSION}</p>
+            </blockquote>
+
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Our values">
+              {VALUES.map((value) => (
+                <li key={value} className="rounded-ui border border-uc-border-interactive px-3 py-1 text-body-sm font-medium text-uc-text-secondary">
+                  {value}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

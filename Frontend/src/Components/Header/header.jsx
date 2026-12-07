@@ -1,133 +1,121 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import Button from "../UI/Button";
+import Logo from "../UI/Logo";
+import ThemeToggle from "../UI/ThemeToggle";
+import { cn } from "../../Helpers/Utils/cn";
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+const NAV_LINKS = [
+  { label: "Services", id: "services" },
+  { label: "How it works", id: "process" },
+  { label: "About", id: "about" },
+  { label: "Contact", id: "contact" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [isActive, setIsActive] = useState("home");
+  const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
+  // Highlight the nav link for the section in the middle of the viewport.
   useEffect(() => {
-    const sections = document.querySelectorAll("section");
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setOpen(false);
-            setIsActive(entry.target.id);
-          }
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      {
-        threshold: 0.5,
-      },
+      { rootMargin: "-45% 0px -50% 0px" },
     );
-
-    sections.forEach((section) => observer.observe(section));
-
+    document.querySelectorAll("section[id]").forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full backdrop-blur-md transition-all duration-300 ${
-        scrolled
-          ? "border-b border-slate-200/80 bg-white/90 shadow-lg shadow-slate-300/40"
-          : "bg-white/70"
-      }`}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
+        scrolled || open
+          ? "border-uc-border-base bg-uc-background/90 backdrop-blur-md"
+          : "border-transparent bg-transparent",
+      )}
     >
-      <nav className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[76px] lg:px-8">
-        <a
-          href="#home"
-          className="text-sm font-semibold tracking-tight text-slate-900 lg:text-base"
-        >
-          Ultimate Consult
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-content items-center justify-between gap-6 px-5 sm:px-8">
+        <a href="#top" aria-label="Ultimate Consult, back to top" onClick={() => setOpen(false)}>
+          <Logo />
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => {
-            const sectionId = link.href.replace("#", "");
-
-            return (
+        <ul className="hidden items-center gap-7 md:flex">
+          {NAV_LINKS.map((link) => (
+            <li key={link.id}>
               <a
-                key={link.label}
-                href={link.href}
-                className={`relative text-xs font-medium transition-colors duration-300 lg:text-sm
-                after:absolute after:left-0 after:-bottom-1 after:h-[2px]
-                after:bg-emerald-600 after:transition-all after:duration-300
-                after:content-[''] ${
-                  isActive === sectionId
-                    ? "text-emerald-600 after:w-full"
-                    : "text-slate-600 hover:text-slate-900 after:w-0 hover:after:w-full"
-                }`}
+                href={`#${link.id}`}
+                aria-current={active === link.id ? "true" : undefined}
+                className={cn(
+                  "relative py-1 text-body-sm font-medium transition-colors",
+                  "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-uc-accent after:transition-transform after:duration-200",
+                  active === link.id
+                    ? "text-uc-text-primary after:scale-x-100"
+                    : "text-uc-text-secondary after:scale-x-0 hover:text-uc-text-primary",
+                )}
               >
                 {link.label}
               </a>
-            );
-          })}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button href="#contact" size="sm" className="hidden md:inline-flex">
+            Book a consultation
+          </Button>
+          <button
+            type="button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid h-9 w-9 place-items-center rounded-ui text-uc-text-primary hover:bg-uc-surface-layer-2 md:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        <a
-          href="#contact"
-          className="premium-sheen hidden rounded bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-emerald-700 md:inline-flex lg:text-sm"
-        >
-          Get Consultation
-        </a>
-
-        <button
-          type="button"
-          className="rounded p-2 text-slate-700 transition hover:bg-slate-100 md:hidden"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-        >
-          <div className="transition-transform duration-300">
-            {open ? <X size={22} className="rotate-90" /> : <Menu size={22} />}
-          </div>
-        </button>
       </nav>
 
-      <div
-        className={`overflow-hidden border-t border-slate-200 bg-white shadow-xl transition-all duration-300 md:hidden ${
-          open ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="space-y-5 px-6 py-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block text-base font-medium text-slate-700 transition hover:text-emerald-600"
-            >
-              {link.label}
-            </a>
+      <div id="mobile-menu" hidden={!open} className="border-t border-uc-border-base bg-uc-background md:hidden">
+        <ul className="mx-auto flex max-w-content flex-col px-5 py-3 sm:px-8">
+          {NAV_LINKS.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                onClick={() => setOpen(false)}
+                className="block border-b border-uc-border-base py-3.5 text-body-lg font-medium text-uc-text-primary"
+              >
+                {link.label}
+              </a>
+            </li>
           ))}
-
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="mt-4 inline-flex w-full justify-center rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white transition hover:bg-emerald-700"
-          >
-            Get Consultation
-          </a>
-        </div>
+          <li className="py-4">
+            <Button href="#contact" fullWidth onClick={() => setOpen(false)}>
+              Book a consultation
+            </Button>
+          </li>
+        </ul>
       </div>
     </header>
   );

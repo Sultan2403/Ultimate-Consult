@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
-import { Mail, Phone } from "lucide-react";
-import { Button, TextField } from "@mui/material";
+import { useState } from "react";
+import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import Alert from "../../UI/Alert";
+import Button from "../../UI/Button";
+import Field from "../../UI/Field";
 import { validateContactForm } from "../../../Helpers/Validation/contactFormValidation";
 import useCustomer from "../../../Hooks/useCustomer";
+import { CONTACT } from "../../../Content/site";
 
 const initialFormState = {
   firstName: "",
@@ -13,6 +16,19 @@ const initialFormState = {
   message: "",
 };
 
+const MESSAGE_MIN = 50; // keep in step with contactFormValidation.js
+
+const CHANNELS = [
+  {
+    icon: MessageCircle,
+    label: "Call or WhatsApp",
+    value: CONTACT.phoneDisplay,
+    href: CONTACT.whatsappHref,
+    external: true,
+  },
+  { icon: Mail, label: "Email", value: CONTACT.email, href: CONTACT.emailHref },
+];
+
 export default function Contact_Us() {
   const [formData, setFormData] = useState(initialFormState);
   const [formErrors, setFormErrors] = useState({});
@@ -21,253 +37,110 @@ export default function Contact_Us() {
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    if (formErrors[name]) {
-      setFormErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-    }
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (formErrors[name]) setFormErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
 
     const validationErrors = validateContactForm(formData);
     setFormErrors(validationErrors);
-
-    if (Object.keys(validationErrors).length > 0) {
-      return;
-    }
-
-    // API integration approach (example):
-    // 1) Create `contactApi.postContactInquiry(payload)` in Frontend/src/Apis/Client/contact.api.js
-    // 2) Import it here: `import contactApi from "../../../Apis/Client/contact.api";`
-    // 3) Call it with validated data:
-    // await contactApi.postContactInquiry({
-    //   fullName: formData.fullName.trim(),
-    //   phoneNumber: formData.phoneNumber.trim(),
-    //   email: formData.email.trim(),
-    //   businessName: formData.businessName.trim(),
-    //   message: formData.message.trim(),
-    // });
-    // 4) Handle API/client formErrors using your interceptor and map them to field/general messages.
+    if (Object.keys(validationErrors).length > 0) return;
 
     postCustomerData(formData);
   };
 
-  const textFieldSx = {
-    "& .MuiOutlinedInput-root": {
-      borderRadius: "0.75rem",
-      backgroundColor: "rgb(248 250 252)",
-      "& fieldset": {
-        borderColor: "rgb(226 232 240)",
-      },
-      "&:hover fieldset": {
-        borderColor: "rgb(148 163 184)",
-      },
-      "&.Mui-focused fieldset": {
-        borderColor: "rgb(5 150 105)",
-      },
-    },
-    "& .MuiFormHelperText-root": {
-      marginLeft: "0.2rem",
-    },
-  };
+  // Clear the form once per successful submission (render-time reset, no effect needed).
+  const [clearedFor, setClearedFor] = useState(null);
+  if (data && data !== clearedFor) {
+    setClearedFor(data);
+    setFormData(initialFormState);
+  }
 
-  useEffect(() => {
-    if (data) setFormData(initialFormState);
-  }, [data]);
+  const field = (name) => ({
+    name,
+    value: formData[name],
+    onChange: handleInputChange,
+    error: formErrors[name],
+  });
+
+  const messageLength = formData.message.trim().length;
 
   return (
-    <section
-      id="contact"
-      className="reveal-on-scroll bg-slate-100 px-4 py-14 sm:px-6 lg:px-8 lg:py-24"
-    >
-      <div className="mx-auto w-full max-w-7xl overflow-hidden rounded-[28px] border border-white/70 bg-white/95 shadow-2xl shadow-slate-300/30 backdrop-blur-sm lg:flex lg:rounded-[40px]">
-        <div className="bg-slate-950 p-8 text-white lg:w-[34%] lg:p-12 flex flex-col justify-center">
-          <div className="max-w-sm mx-auto lg:mx-0">
-            <h2 className="mb-4 text-4xl font-bold leading-tight">
-              Ready to transform your finances?
-            </h2>
-            <p className="mb-10 text-sm text-white/70">
-              Our team of certified experts is standing by to help you scale
-              with confidence.
-            </p>
+    <section id="contact" aria-labelledby="contact-title" className="px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto grid max-w-content overflow-hidden rounded-card border border-uc-border-base lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        {/* Panel: deep ledger green in both themes. */}
+        <div className="flex flex-col bg-uc-surface-inverse p-8 sm:p-10 lg:p-12">
+          <p className="flex items-center gap-3 text-label-caps uppercase text-uc-accent-on-inverse">
+            <span className="h-px w-6 bg-uc-accent-on-inverse" aria-hidden="true" />
+            Book a consultation
+          </p>
+          <h2 id="contact-title" className="mt-4 text-balance font-display text-display-lg text-uc-text-on-inverse">
+            Tell us about your business.
+          </h2>
+          <p className="mt-4 text-body-lg text-uc-text-on-inverse-muted">
+            Share a few details about where your finances stand. We'll get back to you to arrange a consultation.
+          </p>
 
-            <div className="space-y-6">
-              <a
-                href="https://wa.me/2348188255882?text=Hi%20Ultimate%20Consult%2C%20I%20checked%20out%20your%20website%20and%20I%27m%20interested%20in%20your%20consultation%20services.%20Could%20you%20please%20share%20more%20details%3F"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-3 hover:bg-white/5 p-3 -m-3 rounded-lg transition-colors group"
-              >
-                <div className="rounded bg-emerald-600/20 p-2 text-emerald-300 group-hover:text-emerald-200">
-                  <Phone size={16} />
-                </div>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/50">
-                    Call / WhatsApp
-                  </p>
-                  <p className="font-semibold text-emerald-300 group-hover:text-white">
-                    +234 818 8255 882
-                  </p>
-                  <p className="text-xs text-white/40 mt-1">
-                    Click to chat on WhatsApp
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href="mailto:hello@ultimateconsult.com.ng?subject=Inquiry%20from%20Website&body=Hi%20Ultimate%20Consult%2C%0A%0AI%20checked%20out%20your%20website%20and%20I%27m%20interested%20in%20your%20consultation%20services.%20Could%20you%20please%20share%20more%20details%3F%0A%0ABest%20regards"
-                className="flex items-start gap-3 hover:bg-white/5 p-3 -m-3 rounded-lg transition-colors group"
-              >
-                <div className="rounded bg-emerald-600/20 p-2 text-emerald-300 group-hover:text-emerald-200">
-                  <Mail size={16} />
-                </div>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/50">
-                    Email
-                  </p>
-                  <p className="break-all font-semibold text-emerald-300 group-hover:text-white">
-                    hello@ultimateconsult.com.ng
-                  </p>
-                  <p className="text-xs text-white/40 mt-1">
-                    Click to send us an email
-                  </p>
-                </div>
-              </a>
-            </div>
-          </div>
+          <ul className="mt-10 space-y-1 border-t border-uc-border-on-inverse pt-6 lg:mt-auto">
+            {CHANNELS.map(({ icon: Icon, label, value, href, external }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                  className="group -mx-3 flex items-center gap-4 rounded-ui px-3 py-3 transition-colors hover:bg-uc-text-on-inverse/5"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-ui border border-uc-border-on-inverse text-uc-accent-on-inverse">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-label-caps uppercase text-uc-text-on-inverse-muted">{label}</span>
+                    <span className="block break-all font-medium text-uc-text-on-inverse group-hover:underline">{value}</span>
+                  </span>
+                  {external && <span className="sr-only">(opens WhatsApp in a new tab)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="p-6 lg:w-[66%] lg:p-12 flex flex-col justify-center">
-          <form className="space-y-6" onSubmit={handleSubmit} noValidate>
-            {/* Show API error at the top */}
-            {error && (
-              <div className="mb-4 rounded-lg bg-red-100 px-4 py-3 text-red-700 border border-red-200 text-sm font-medium">
-                {error}
-              </div>
-            )}
-            {/* Show API success message at the top */}
-            {data?.message && (
-              <div className="mb-4 rounded-lg bg-emerald-100 px-4 py-3 text-emerald-700 border border-emerald-200 text-sm font-medium">
-                {data?.message}
-              </div>
-            )}
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              <TextField
-                label="First Name"
-                name="firstName"
-                value={formData.firstName}
-                onChange={handleInputChange}
-                placeholder="Enter your first name"
-                fullWidth
-                error={Boolean(formErrors.firstName)}
-                helperText={formErrors.firstName || ""}
-                sx={textFieldSx}
-              />
+        <div className="bg-uc-surface-layer-1 p-6 sm:p-10 lg:p-12">
+          <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
+            {error && <Alert tone="error">{error}</Alert>}
+            {data?.message && <Alert tone="success">{data.message}</Alert>}
 
-              <TextField
-                label="Last Name"
-                name="lastName"
-                value={formData.lastName}
-                onChange={handleInputChange}
-                placeholder="Enter your last name"
-                fullWidth
-                error={Boolean(formErrors.lastName)}
-                helperText={formErrors.lastName || ""}
-                sx={textFieldSx}
-              />
-
-              <TextField
-                label="Phone Number"
-                name="phoneNumber"
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="First name" autoComplete="given-name" {...field("firstName")} />
+              <Field label="Last name" autoComplete="family-name" {...field("lastName")} />
+              <Field
+                label="Phone number"
                 type="tel"
-                value={formData.phoneNumber}
-                onChange={handleInputChange}
+                inputMode="tel"
+                autoComplete="tel"
                 placeholder="+234 800 000 0000"
-                inputProps={{ inputMode: "tel" }}
-                fullWidth
-                error={Boolean(formErrors.phoneNumber)}
-                helperText={
-                  formErrors.phoneNumber ||
-                  "Enter phone number with country code"
-                }
-                sx={textFieldSx}
+                hint="Include your country code"
+                {...field("phoneNumber")}
               />
-
-              <TextField
-                label="Email Address"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                placeholder="email@business.com"
-                fullWidth
-                error={Boolean(formErrors.email)}
-                helperText={formErrors.email || ""}
-                sx={textFieldSx}
-              />
+              <Field label="Email address" type="email" autoComplete="email" placeholder="you@business.com" {...field("email")} />
             </div>
 
-            <TextField
-              label="Business Name"
-              name="businessName"
-              value={formData.businessName}
-              onChange={handleInputChange}
-              placeholder="Company Ltd"
-              fullWidth
-              error={Boolean(formErrors.businessName)}
-              helperText={formErrors.businessName || ""}
-              sx={textFieldSx}
-            />
+            <Field label="Business name" autoComplete="organization" placeholder="Company Ltd" {...field("businessName")} />
 
-            <TextField
-              label="Message/Request"
-              name="message"
-              value={formData.message}
-              onChange={handleInputChange}
-              placeholder="Tell us about your business needs..."
-              fullWidth
+            <Field
+              label="How can we help?"
               multiline
               rows={5}
-              error={Boolean(formErrors.message)}
-              helperText={formErrors.message || ""}
-              sx={textFieldSx}
+              placeholder="What does your business do, and what's going on with your books, tax or cash flow?"
+              hint={`${messageLength < MESSAGE_MIN ? `At least ${MESSAGE_MIN} characters · ` : ""}${messageLength} written`}
+              {...field("message")}
             />
 
-            <Button
-              type="submit"
-              variant="contained"
-              fullWidth
-              className="premium-sheen"
-              disabled={loading}
-              sx={{
-                textTransform: "none",
-                borderRadius: "0.75rem",
-                py: "0.95rem",
-                fontSize: "0.9rem",
-                fontWeight: 600,
-                bgcolor: "rgb(5 150 105)",
-                boxShadow: "0 10px 25px -3px rgba(5, 150, 105, 0.35)",
-                "&:hover": {
-                  bgcolor: "rgb(4 120 87)",
-                },
-              }}
-            >
-              {loading ? "Submitting..." : "Send Inquiry"}
+            <Button type="submit" size="lg" fullWidth loading={loading} loadingText="Sending…" className="mt-1">
+              Send inquiry
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </form>
-
-          {/* Consultation payment flow intentionally hidden for this screen iteration.
-          <ConsultationPaymentCard />
-          */}
         </div>
       </div>
     </section>

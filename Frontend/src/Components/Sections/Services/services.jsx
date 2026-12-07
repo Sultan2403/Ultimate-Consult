@@ -1,103 +1,56 @@
-import {
-  BookOpen,
-  BriefcaseBusiness,
-  CheckCircle2,
-  FileText,
-  Handshake,
-  Users,
-} from "lucide-react";
+import { BookOpenCheck, ChartNoAxesCombined, Landmark, Lightbulb } from "lucide-react";
+import Reveal from "../../UI/Reveal";
+import SectionHeading from "../../UI/SectionHeading";
+import { SERVICES } from "../../../Content/site";
 
-const services = [
-  {
-    icon: <BookOpen size={20} />,
-    title: "Bookkeeping & Financial Accounting",
-    desc: "Precise tracking of all business transactions ensuring your ledgers are always balanced and up-to-date.",
-  },
-  {
-    icon: <FileText size={20} />,
-    title: "Tax Preparation & Filing",
-    desc: "Stay compliant with local regulations and minimize liabilities through strategic tax planning.",
-  },
-  {
-    icon: <Users size={20} />,
-    title: "Payroll Services",
-    desc: "Automated and accurate payroll processing for your employees, handling all statutory deductions.",
-  },
-  {
-    icon: <BriefcaseBusiness size={20} />,
-    title: "Business Registration Support",
-    desc: "Expert guidance through the legal hurdles of starting and formalizing your business entity.",
-  },
-  {
-    icon: <Handshake size={20} />,
-    title: "Financial Advisory & Budgeting",
-    desc: "Strategic insights and forecasting to help you allocate resources effectively for long-term growth.",
-  },
-];
-
-const benefits = [
-  "Meticulous Accuracy",
-  "Statutory Compliance",
-  "Dedicated Support",
-];
+const ICONS = {
+  accounting: BookOpenCheck,
+  tax: Landmark,
+  management: ChartNoAxesCombined,
+  advisory: Lightbulb,
+};
 
 export default function Services_Sec() {
   return (
-    <section
-      id="services"
-      className="reveal-on-scroll bg-slate-100/80 px-4 py-14 sm:px-6 lg:px-8 lg:py-24"
-    >
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-10 text-center lg:mb-16">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 md:text-sm">
-            Our Expertise
-          </span>
-          <h2 className="mt-3 text-3xl font-semibold text-black md:text-4xl">
-            Specialized Financial Services
-          </h2>
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-emerald-600" />
-        </div>
+    <section id="services" aria-labelledby="services-title" className="px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-content">
+        <SectionHeading
+          id="services-title"
+          eyebrow="Services"
+          title="Everything your finance function needs, under one roof."
+          intro="Take a single service or the whole set. Either way, you deal with one accountable adviser who knows your business."
+        />
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {services.map((service) => (
-            <article
-              key={service.title}
-              className="rounded-2xl border border-slate-100/90 bg-white/95 p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-100 lg:p-8"
-            >
-              <div className="mb-4 inline-flex rounded-lg bg-emerald-50 p-2 text-emerald-700">
-                {service.icon}
-              </div>
-              <h3 className="mb-3 text-xl font-semibold text-slate-900">
-                {service.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
-                {service.desc}
-              </p>
-            </article>
-          ))}
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          {SERVICES.map((service, index) => {
+            const Icon = ICONS[service.key];
+            return (
+              <Reveal
+                as="article"
+                key={service.key}
+                delay={(index % 2) * 0.06}
+                className="group flex flex-col rounded-card border border-uc-border-base bg-uc-surface-layer-1 p-6 transition-colors duration-200 hover:border-uc-border-interactive sm:p-8"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid h-11 w-11 place-items-center rounded-ui bg-uc-primary-soft text-uc-on-primary-soft">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="font-mono text-figure-sm text-uc-text-muted tnum">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mt-6 font-display text-headline-lg text-uc-text-primary">{service.title}</h3>
+                <p className="mt-2 text-body-md text-uc-text-secondary">{service.desc}</p>
 
-          <article className="rounded-2xl bg-slate-950 p-6 text-white shadow-lg ring-1 ring-white/10 lg:p-8">
-            <h3 className="mb-5 text-2xl font-semibold">
-              Why Partner With Us?
-            </h3>
-            <ul className="mb-7 space-y-3">
-              {benefits.map((benefit) => (
-                <li
-                  key={benefit}
-                  className="flex items-center gap-2 text-sm text-white/90"
-                >
-                  <CheckCircle2 size={16} className="text-emerald-400" />
-                  {benefit}
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#contact"
-              className="premium-sheen inline-flex w-full justify-center rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
-            >
-              Get Started!
-            </a>
-          </article>
+                <ul className="mt-6 border-t border-uc-border-base">
+                  {service.items.map((item) => (
+                    <li key={item} className="flex items-center gap-3 border-b border-uc-border-base py-2.5 text-body-sm text-uc-text-primary last:border-b-0">
+                      <span className="h-px w-3 shrink-0 bg-uc-accent" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

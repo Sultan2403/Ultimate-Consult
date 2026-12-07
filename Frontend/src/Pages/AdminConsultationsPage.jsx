@@ -1,235 +1,150 @@
 import { useEffect, useMemo, useState } from "react";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import CircularProgress from "@mui/material/CircularProgress";
-import {
-  LogOut,
-  Search,
-  UserRound,
-  Mail,
-  BriefcaseBusiness,
-  Phone,
-} from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { ChevronRight, Inbox, Search } from "lucide-react";
+import { Link } from "react-router-dom";
+import AdminShell from "../Components/Admin/AdminShell";
+import Alert from "../Components/UI/Alert";
+import Field from "../Components/UI/Field";
+import Spinner from "../Components/UI/Spinner";
+import StatusPill from "../Components/UI/StatusPill";
 import useAdmin from "../Hooks/useAdmin";
-import { clearAuthTokens } from "../Helpers/Auth/tokens";
+
+const STATUSES = ["Pending", "Completed", "Cancelled"];
+
+const fullName = (c) => `${c.firstName || ""} ${c.lastName || ""}`.trim() || "Unknown user";
+
+function formatDate(date) {
+  if (!date) return "—";
+  return new Date(date).toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" });
+}
 
 export default function AdminConsultationsPage() {
-  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
-
   const { data, loading, error, getConsultations } = useAdmin();
 
   useEffect(() => {
-    getConsultations();
+    // useAdmin rethrows after storing the error; the error is shown from state.
+    getConsultations().catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   }, []);
 
   const consultations = useMemo(() => data?.customers || [], [data]);
 
+  const counts = useMemo(() => {
+    const tally = { Pending: 0, Completed: 0, Cancelled: 0 };
+    consultations.forEach((c) => {
+      const status = c.consultationStatus || "Pending";
+      if (status in tally) tally[status] += 1;
+    });
+    return tally;
+  }, [consultations]);
+
   const filtered = useMemo(() => {
     if (!searchTerm) return consultations;
-
     const q = searchTerm.toLowerCase();
-
-    return consultations.filter((c) => {
-      const name = `${c.firstName || ""} ${c.lastName || ""}`;
-      return (
-        name.toLowerCase().includes(q) ||
+    return consultations.filter(
+      (c) =>
+        fullName(c).toLowerCase().includes(q) ||
         c.email?.toLowerCase().includes(q) ||
         c.businessName?.toLowerCase().includes(q) ||
-        c.message?.toLowerCase().includes(q)
-      );
-    });
+        c.message?.toLowerCase().includes(q),
+    );
   }, [consultations, searchTerm]);
 
-  const handleLogout = () => {
-    clearAuthTokens();
-    navigate("/admin/login");
-  };
-
   return (
-    <main className="min-h-screen bg-[#eef2f6] px-4 py-6 sm:px-6 lg:px-8">
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-        {/* HEADER */}
-        <header className="flex flex-col gap-4 rounded-2xl bg-[#191c1e] p-5 text-white sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-white/60">
-              Admin Dashboard
-            </p>
-            <h1 className="text-2xl font-semibold">Consultations</h1>
-            <p className="text-sm text-white/70">View all incoming requests</p>
-          </div>
-
-          <Button
-            variant="contained"
-            onClick={handleLogout}
-            startIcon={<LogOut className="h-4 w-4" />}
-            sx={{
-              textTransform: "none",
-              fontWeight: 600,
-              borderRadius: "0.65rem",
-              backgroundColor: "#fff",
-              color: "#191c1e",
-              boxShadow: "none",
-              "&:hover": { backgroundColor: "#f2f4f8" },
-            }}
-          >
-            Logout
-          </Button>
-        </header>
-
-        {/* SEARCH */}
-        <div className="rounded-2xl border bg-white p-4">
-          <TextField
-            fullWidth
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search by name, email, business..."
-            InputProps={{
-              startAdornment: (
-                <Search className="mr-2 h-4 w-4 text-[#76777d]" />
-              ),
-            }}
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                borderRadius: "0.75rem",
-                backgroundColor: "#f8fafc",
-              },
-            }}
-          />
+    <AdminShell>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-label-caps uppercase text-uc-accent-text">Admin</p>
+          <h1 className="mt-2 font-display text-display-md text-uc-text-primary">Consultations</h1>
         </div>
+        <Field
+          label="Search consultations"
+          hideLabel
+          type="search"
+          icon={Search}
+          placeholder="Search name, email, business…"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          className="sm:w-80"
+        />
+      </div>
 
-        {/* ERROR */}
-        {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
+      {/* Summary row, set like the totals line of a ledger. */}
+      <dl className="mt-8 grid grid-cols-2 overflow-hidden rounded-card border border-uc-border-base bg-uc-surface-layer-1 sm:grid-cols-4">
+        {[["Total", consultations.length], ...STATUSES.map((s) => [s, counts[s]])].map(([label, value], index) => (
+          <div
+            key={label}
+            className={
+              "flex flex-col-reverse gap-1 border-uc-border-base px-5 py-4 " +
+              (index % 2 ? "border-l " : "") +
+              (index > 1 ? "border-t sm:border-t-0 " : "") +
+              (index === 2 ? "sm:border-l" : "")
+            }
+          >
+            <dt className="text-body-sm text-uc-text-secondary">{label}</dt>
+            <dd className="font-mono text-figure-lg text-uc-text-primary tnum">{loading ? "–" : value}</dd>
           </div>
-        )}
+        ))}
+      </dl>
 
-        {/* LOADING */}
+      {error && <Alert className="mt-6">{error}</Alert>}
+
+      <div className="mt-6 overflow-hidden rounded-card border border-uc-border-base bg-uc-surface-layer-1">
         {loading ? (
-          <div className="flex min-h-48 items-center justify-center rounded-2xl border bg-white">
-            <CircularProgress size={26} />
+          <div className="grid min-h-56 place-items-center">
+            <Spinner label="Loading consultations" />
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="ledger-ruled grid min-h-56 place-items-center px-6 text-center">
+            <div className="rounded-ui bg-uc-surface-layer-1 px-4 py-3">
+              <Inbox className="mx-auto h-6 w-6 text-uc-text-muted" aria-hidden="true" />
+              <p className="mt-2 text-body-md font-medium text-uc-text-primary">No consultations found</p>
+              {searchTerm && <p className="text-body-sm text-uc-text-muted">Try a different search.</p>}
+            </div>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((c) => {
-              return (
-                <article
-                  key={c.id}
-                  className="rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5"
-                >
-                  {/* STATUS + ID */}
-                  <div className="mb-4 flex items-center justify-between">
-                    <span
-                      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold
-          ${
-            c.consultationStatus === "Completed"
-              ? "bg-green-100 text-green-700"
-              : c.consultationStatus === "Cancelled"
-                ? "bg-red-100 text-red-700"
-                : "bg-yellow-100 text-yellow-700"
-          }`}
+          <table className="w-full text-left">
+            <thead className="hidden border-b border-uc-border-base bg-uc-surface-layer-2/60 md:table-header-group">
+              <tr className="text-label-caps uppercase text-uc-text-muted">
+                <th scope="col" className="px-5 py-3 font-semibold">Client</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Message</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Received</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Status</th>
+                <th scope="col" className="w-10 px-5 py-3"><span className="sr-only">Open</span></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-uc-border-base">
+              {filtered.map((c) => (
+                <tr key={c.id} className="group relative block transition-colors hover:bg-uc-surface-layer-2 md:table-row">
+                  <td className="block px-5 pt-4 md:table-cell md:py-4 md:align-top">
+                    {/* The name link covers the whole row (after:inset-0), so any click opens the record. */}
+                    <Link
+                      to={`/admin/consultations/${c.id}`}
+                      className="font-medium text-uc-text-primary after:absolute after:inset-0 group-hover:underline"
                     >
-                      {c.consultationStatus || "Pending"}
-                    </span>
-
-                    <span className="text-xs text-[#9ca3af]">
-                      ID: {c.id?.slice(-6)}
-                    </span>
-                  </div>
-
-                  {/* NAME + BUSINESS */}
-                  <div className="mb-4">
-                    <h2 className="text-xl font-semibold text-[#191c1e] leading-tight flex items-center gap-2">
-                      <UserRound className="h-5 w-5 text-[#607084]" />
-                      {c.firstName || c.lastName
-                        ? `${c.firstName || ""} ${c.lastName || ""}`.trim()
-                        : "Unknown User"}
-                    </h2>
-
-                    <p className="mt-1 text-sm text-[#6b7280] flex items-center gap-2">
-                      <BriefcaseBusiness className="h-4 w-4 text-[#607084]" />
-                      {c.businessName || "No business provided"}
-                    </p>
-                  </div>
-
-                  {/* CONTACT BLOCK */}
-                  <div className="mb-4 space-y-2 rounded-xl bg-[#f8fafc] p-3 text-sm">
-                    {/* EMAIL */}
-                    <p className="flex items-center gap-2 text-[#28313d]">
-                      <Mail className="h-4 w-4 text-[#607084]" />
-                      <span className="font-medium text-[#6b7280]">Email:</span>
-                      <a
-                        href={`mailto:${c.email}`}
-                        className="text-[#006c49] font-medium hover:underline"
-                      >
-                        {c.email || "N/A"}
-                      </a>
-                    </p>
-
-                    {/* PHONE */}
-                    <p className="flex items-center gap-2 text-[#28313d]">
-                      <Phone className="h-4 w-4 text-[#607084]" />
-                      <span className="font-medium text-[#6b7280]">Phone:</span>
-
-                      {c.phoneNumber ? (
-                        <a
-                          href={`http://wa.me/${c.phoneNumber}`}
-                          className="text-[#006c49] font-medium hover:underline"
-                        >
-                          {c.phoneNumber}
-                        </a>
-                      ) : (
-                        <span className="text-[#9ca3af]">N/A</span>
-                      )}
-                    </p>
-                  </div>
-
-                  {/* MESSAGE */}
-                  <div className="mb-5">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#9ca3af]">
-                      Message preview
-                    </p>
-
-                    <p className="text-sm text-[#364152] line-clamp-4 leading-relaxed border-l-2 border-[#e5e7eb] pl-3">
-                      {c.message || "No message provided"}
-                    </p>
-                  </div>
-
-                  {/* ACTION */}
-                  <Link to={`/admin/consultations/${c.id}`}>
-                    <Button
-                      fullWidth
-                      variant="contained"
-                      sx={{
-                        textTransform: "none",
-                        borderRadius: "0.65rem",
-                        fontWeight: 500,
-                        backgroundColor: "#006c49",
-                        boxShadow: "none",
-                        "&:hover": {
-                          backgroundColor: "#00553a",
-                          boxShadow: "none",
-                        },
-                      }}
-                    >
-                      View Full Details
-                    </Button>
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
+                      {fullName(c)}
+                    </Link>
+                    <p className="text-body-sm text-uc-text-secondary">{c.businessName || "No business provided"}</p>
+                    <p className="break-all text-body-sm text-uc-text-muted">{c.email}</p>
+                  </td>
+                  <td className="block px-5 pt-2 md:table-cell md:max-w-sm md:py-4 md:align-top">
+                    <p className="line-clamp-2 text-body-sm text-uc-text-secondary">{c.message || "No message provided"}</p>
+                  </td>
+                  <td className="inline-block px-5 pb-4 pt-3 md:table-cell md:whitespace-nowrap md:py-4 md:align-top">
+                    <span className="font-mono text-figure-sm text-uc-text-secondary tnum">{formatDate(c.createdAt)}</span>
+                  </td>
+                  <td className="inline-block pb-4 pt-3 md:table-cell md:px-5 md:py-4 md:align-top">
+                    <StatusPill status={c.consultationStatus || "Pending"} />
+                  </td>
+                  <td className="hidden px-5 py-4 text-uc-text-muted md:table-cell md:align-top">
+                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
-
-        {/* EMPTY STATE */}
-        {!loading && filtered.length === 0 && (
-          <div className="rounded-2xl border border-dashed bg-white py-10 text-center text-sm text-[#607084]">
-            No consultations found
-          </div>
-        )}
-      </section>
-    </main>
+      </div>
+    </AdminShell>
   );
 }
