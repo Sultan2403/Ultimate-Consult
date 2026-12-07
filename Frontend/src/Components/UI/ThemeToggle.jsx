@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from "motion/react";
 import useTheme from "../../Hooks/useTheme";
 import { cn } from "../../Helpers/Utils/cn";
 
-// Cycles system -> light -> dark, so "system" (the default) stays reachable.
-const NEXT = { system: "light", light: "dark", dark: "system" };
+// Cycles light (the default) -> dark -> system -> light.
+const NEXT = { light: "dark", dark: "system", system: "light" };
 const META = {
   system: { icon: Monitor, label: "System theme" },
   light: { icon: Sun, label: "Light theme" },

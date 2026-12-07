@@ -9,11 +9,18 @@ import { cn } from "../../../Helpers/Utils/cn";
 function Portrait() {
   if (FOUNDER.photo) {
     return (
-      <img
-        src={FOUNDER.photo}
-        alt={`${FOUNDER.name}, ${FOUNDER.credential}`}
-        className="aspect-[4/5] w-full rounded-card border border-uc-border-base object-cover"
-      />
+      // The source is a full-length shot; zoom towards the upper body so the face carries the frame.
+      <div className="aspect-[4/5] w-full overflow-hidden rounded-card border border-uc-border-base">
+        <img
+          src={FOUNDER.photo}
+          alt={`${FOUNDER.name}, ${FOUNDER.credential}, founder of Ultimate Consult`}
+          width="768"
+          height="1020"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full origin-[50%_30%] scale-[1.3] object-cover object-[50%_30%]"
+        />
+      </div>
     );
   }
 

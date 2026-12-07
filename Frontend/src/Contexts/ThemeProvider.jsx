@@ -3,6 +3,7 @@ import { ThemeContext } from "./themeContext";
 
 // Keep in sync with the pre-paint script in index.html.
 const STORAGE_KEY = "uc-theme";
+const DEFAULT_THEME = "light";
 const THEMES = ["light", "dark", "system"];
 const media = () => window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -11,12 +12,12 @@ function getInitialTheme() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (THEMES.includes(saved)) return saved;
   } catch {
-    // Storage unavailable (private mode): fall back to the system setting.
+    // Storage unavailable (private mode): fall back to the default.
   }
-  return "system";
+  return DEFAULT_THEME;
 }
 
-/** Applies light, dark or the system theme as [data-theme] on <html>. Defaults to system. */
+/** Applies light, dark or the system theme as [data-theme] on <html>. Defaults to light; "system" is opt-in. */
 export default function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(getInitialTheme);
   const [systemTheme, setSystemTheme] = useState(() => (media().matches ? "dark" : "light"));

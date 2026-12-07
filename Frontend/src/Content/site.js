@@ -1,4 +1,5 @@
 // All public-site copy and contact details live here, so wording changes don't touch layout code.
+import founderPhoto from "../assets/Images/Jelilat-Founder.jpeg";
 
 export const TAGLINE = "Smart solutions. Real results.";
 
@@ -12,14 +13,13 @@ export const CONTACT = {
     "mailto:hello@ultimateconsult.com.ng?subject=Inquiry%20from%20Website&body=Hi%20Ultimate%20Consult%2C%0A%0AI%20checked%20out%20your%20website%20and%20I%27m%20interested%20in%20your%20consultation%20services.%20Could%20you%20please%20share%20more%20details%3F%0A%0ABest%20regards",
 };
 
-// TODO(founder): replace `photo` with an imported image once one is supplied, and extend `bio`
-// with the founder's own details. Until then the card shows initials.
+// TODO(founder): extend `bio` with the founder's own details when they arrive.
 export const FOUNDER = {
   name: "Jelilat Balogun",
   credential: "FCA",
   initials: "JB",
   role: "Founder & Lead Consultant",
-  photo: null,
+  photo: founderPhoto,
   linkedin: "https://www.linkedin.com/in/jelilat-balogun-fca-lead-consultant-at-ultimate-consult-3669b5450",
   bio: [
     "Jelilat Balogun is a chartered accountant with over 15 years of experience in accounting, financial management, reporting, taxation, internal controls and cost management.",

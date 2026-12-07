@@ -15,11 +15,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
   <title>Ultimate Consult · Accounting & Financial Management for SMEs</title>
   <script>
-    // Apply the saved or system theme before first paint so there is no flash.
-    // Keep the storage key in sync with src/Contexts/ThemeProvider.jsx.
+    // Apply the saved theme (default: light) before first paint so there is no flash.
+    // Keep the storage key and default in sync with src/Contexts/ThemeProvider.jsx.
     (function () {
-      var theme = "system";
-      try { theme = localStorage.getItem("uc-theme") || "system"; } catch (e) {}
+      var theme = "light";
+      try { theme = localStorage.getItem("uc-theme") || "light"; } catch (e) {}
       var dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     })();

@@ -17,7 +17,7 @@ Tagline: **Smart solutions. Real results.**
 
 ## 2. Themes: Meridian Day (light) & Meridian Night (dark)
 
-Light, dark and **system** (the default) are supported.
+**Light is the default.** Dark and system (follow the OS) are opt-in through the theme toggle.
 
 - [Light mode specification: Meridian Day](LIGHT_MODE_DESIGN.md)
 - [Dark mode specification: Meridian Night](DARK_MODE_DESIGN.md)
@@ -26,8 +26,8 @@ Light, dark and **system** (the default) are supported.
 
 - Tokens are CSS custom properties in [`src/tokens.css`](src/tokens.css), stored as bare RGB channels under `:root, [data-theme="light"]` and `[data-theme="dark"]`.
 - [`tailwind.config.js`](tailwind.config.js) maps each one to a `uc-*` colour through `withOpacity()`, so opacity modifiers work: `bg-uc-primary/10`.
-- `index.html` sets `data-theme` before first paint (no flash). `ThemeProvider` (`src/Contexts/ThemeProvider.jsx`) keeps it in sync, stores the choice under `uc-theme` in localStorage, follows OS changes while on "system", and cross-fades colours for 250ms on a switch.
-- Read or change the theme with `useTheme()` (`src/Hooks/useTheme.js`). `ThemeToggle` cycles system, light, dark.
+- `index.html` sets `data-theme` before first paint (no flash). `ThemeProvider` (`src/Contexts/ThemeProvider.jsx`) keeps it in sync, stores the choice under `uc-theme` in localStorage, follows OS changes when set to "system", and cross-fades colours for 250ms on a switch.
+- Read or change the theme with `useTheme()` (`src/Hooks/useTheme.js`). `ThemeToggle` cycles light → dark → system.
 
 > [!IMPORTANT]
 > **Single definition rule.** Components use the semantic `uc-*` tokens only. Never write `dark:` colour variants, raw hex values, or Tailwind palette colours (`blue-600`, `slate-100`…) in components. If a colour is missing, add a token to both themes in `tokens.css` and `tailwind.config.js`, then document it here.
@@ -139,7 +139,7 @@ Rules for illustrations:
 | `Alert` | `tone="error"` (role alert) or `"success"` (role status). |
 | `StatusPill` | Keys match the backend `consultationStatus` enum: Pending, Completed, Cancelled. |
 | `Spinner` | Inline loading state with a visible label. |
-| `ThemeToggle` | Cycles system, light, dark; the icon shows the current setting. |
+| `ThemeToggle` | Cycles light → dark → system; the icon shows the current setting. |
 | `Reveal`, `Stagger`, `StaggerItem` | `Reveal.jsx`. One-time fade-up on scroll (`Reveal`), or a group whose children fade up in sequence (`Stagger` + `StaggerItem`). If a grid's gaps are drawn by a background colour, keep the cells solid and stagger their contents. |
 | `SectionHeading` | Eyebrow + `h2` + intro. Pass `id` and point the section's `aria-labelledby` at it. |
 | `Logo` | Tile + wordmark. `inverse` on navy bands. |
